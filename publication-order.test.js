@@ -113,6 +113,238 @@ function acquire(repo, expectedParent) {
     cwd: repo, encoding: 'utf8', env
   });
 }
+// Real disposable remotes with transport failures injected only in the publisher
+// subprocess. Git commit/tree/ref behavior remains real, and the test clock
+// accounts for delays without sleeping on every production dispatch's npm test.
+function transportShim(root) {
+  const bin = path.join(root, 'transport-shim');
+  fs.mkdirSync(bin);
+  const gitPath = execFileSync('which', ['git'], { encoding: 'utf8' }).trim();
+  const datePath = execFileSync('which', ['date'], { encoding: 'utf8' }).trim();
+  fs.writeFileSync(path.join(bin, 'git'), String.raw`#!/usr/bin/env bash
+set -euo pipefail
+state="$ODDS_RETRY_FIXTURE"
+case "$1" in
+  ls-remote) operation=read; test "$LC_ALL" = C; test "$#" = 5; test "$2 $3 $4 $5" = '--refs --exit-code origin refs/heads/main' ;;
+  push) operation=push; test "$LC_ALL" = C; test "$#" = 3; test "$2" = origin ;;
+  commit) printf 'commit\n' >> "$state/log"; exec "$ODDS_RETRY_REAL_GIT" "$@" ;;
+  *) exec "$ODDS_RETRY_REAL_GIT" "$@" ;;
+esac
+index=$(cat "$state/index")
+index=$((index + 1))
+printf '%s\n' "$index" > "$state/index"
+printf '%s|%s\n' "$operation" "$3" >> "$state/log"
+IFS='|' read -r expected action shift < <(sed -n "$index"p "$state/plan") || exit 99
+test "$operation" = "$expected" || exit 99
+case "$shift" in
+  invalid) printf 'bad-clock\n' > "$state/clock" ;;
+  0) ;;
+  *) clock=$(cat "$state/clock"); printf '%s\n' "$((clock + shift))" > "$state/clock" ;;
+esac
+url='https://fixture:FIXTURE_REMOTE_CREDENTIAL@github.com/owner/repo.git/'
+transient() {
+  printf "fatal: unable to access '%s': The requested URL returned error: 503\n" "$url" >&2
+  exit 128
+}
+advance() {
+  PATH="$ODDS_RETRY_ORIGINAL_PATH" "$ODDS_RETRY_REAL_GIT" -C "$ODDS_RETRY_COMPETITOR" push origin HEAD:refs/heads/main >/dev/null 2>&1
+}
+case "$action" in
+  real) exec "$ODDS_RETRY_REAL_GIT" "$@" ;;
+  connect) printf "fatal: unable to access '%s': Failed to connect to github.com port 443 after 47 ms: Couldn't connect to server\n" "$url" >&2; exit 128 ;;
+  unavailable) transient ;;
+  gateway) printf "fatal: unable to access '%s': The requested URL returned error: 504\n" "$url" >&2; exit 128 ;;
+  timeout) printf 'error: RPC failed; curl 28 Operation timed out after 900 milliseconds with 0 bytes received\n' >&2; exit 1 ;;
+  rpc) printf 'error: RPC failed; HTTP 503 curl 22 The requested URL returned error: 503\nsend-pack: unexpected disconnect while reading sideband packet\nfatal: the remote end hung up unexpectedly\n' >&2; exit 1 ;;
+  rpc-contradiction) printf 'error: RPC failed; HTTP 500 curl 22 The requested URL returned error: 503\n' >&2; exit 1 ;;
+  signal) printf "fatal: unable to access '%s': The requested URL returned error: 503\n" "$url" >&2; exit 143 ;;
+  unexpected-status) printf "fatal: unable to access '%s': The requested URL returned error: 503\n" "$url" >&2; exit 42 ;;
+  accepted) "$ODDS_RETRY_REAL_GIT" "$@" >/dev/null 2>&1; transient ;;
+  advanced) advance; exec "$ODDS_RETRY_REAL_GIT" "$@" ;;
+  auth) printf "fatal: unable to access '%s': The requested URL returned error: 403\n" "$url" >&2; exit 128 ;;
+  rejected) printf ' ! [rejected] candidate -> main (non-fast-forward)\n' >&2; exit 1 ;;
+  hook) printf "fatal: unable to access '%s': The requested URL returned error: 503\nremote: hook declined\n" "$url" >&2; exit 1 ;;
+  unknown) printf 'unknown transport failure\n' >&2; exit 128 ;;
+  absent) exit 2 ;;
+  absent-transient) printf "fatal: unable to access '%s': The requested URL returned error: 503\n" "$url" >&2; exit 2 ;;
+  malformed-error) printf "fatal: unable to access '%s': The requested URL returned error: 503\000\n" "$url" >&2; exit 128 ;;
+  uppercase) printf '%s\trefs/heads/main\n' "$(printf '%s' "$ODDS_RETRY_PARENT" | tr '[:lower:]' '[:upper:]')" ;;
+  short) printf '%s\trefs/heads/main\n' 'abc123' ;;
+  zero) printf '%s\trefs/heads/main\n' '0000000000000000000000000000000000000000' ;;
+  wrong-ref) printf '%s\trefs/heads/other\n' "$ODDS_RETRY_PARENT" ;;
+  space) printf '%s refs/heads/main\n' "$ODDS_RETRY_PARENT" ;;
+  duplicate) printf '%s\trefs/heads/main\n%s\trefs/heads/main\n' "$ODDS_RETRY_PARENT" "$ODDS_RETRY_PARENT" ;;
+  no-lf) printf '%s\trefs/heads/main' "$ODDS_RETRY_PARENT" ;;
+  blank-line) printf '%s\trefs/heads/main\n\n' "$ODDS_RETRY_PARENT" ;;
+  nul) printf '%s\trefs/heads/main\000\n' "$ODDS_RETRY_PARENT" ;;
+  partial) printf '%s\trefs/heads/main\n' "$ODDS_RETRY_PARENT"; transient ;;
+  *) exit 99 ;;
+esac
+`, { mode: 0o755 });
+  fs.writeFileSync(path.join(bin, 'date'), String.raw`#!/usr/bin/env bash
+set -euo pipefail
+if [[ "$#" = 2 && "$1" = -u && "$2" = +%s ]]; then
+  cat "$ODDS_RETRY_FIXTURE/clock"
+else
+  exec "$ODDS_RETRY_REAL_DATE" "$@"
+fi
+`, { mode: 0o755 });
+  fs.writeFileSync(path.join(bin, 'node'), String.raw`#!/usr/bin/env bash
+set -euo pipefail
+test "$#" = 2
+test "$1" = "$ODDS_RETRY_VALIDATOR"
+printf 'validate\n' >> "$ODDS_RETRY_FIXTURE/log"
+exec "$ODDS_RETRY_REAL_NODE" "$@"
+`, { mode: 0o755 });
+  fs.writeFileSync(path.join(bin, 'sleep'), String.raw`#!/usr/bin/env bash
+set -euo pipefail
+test "$#" = 1
+[[ "$1" = 1 || "$1" = 2 ]]
+printf 'sleep|%s\n' "$1" >> "$ODDS_RETRY_FIXTURE/log"
+clock=$(cat "$ODDS_RETRY_FIXTURE/clock")
+printf '%s\n' "$((clock + $1 + ODDS_RETRY_SLEEP_EXTRA))" > "$ODDS_RETRY_FIXTURE/clock"
+`, { mode: 0o755 });
+  return { bin, gitPath, datePath };
+}
+
+function verifyTransportRetries(root, sourceRemote) {
+  const shim = transportShim(root);
+  const read = (action = 'real', shift = 0) => ['read', action, shift];
+  const push = (action = 'real', shift = 0) => ['push', action, shift];
+  const cases = [
+    { name: 'unchanged stage has no transport', plan: [], noChange: true },
+    { name: 'unrelated staged file has no transport', plan: [], foreignStage: true, fail: true },
+    { name: 'preflight transient connect then 503', plan: [read('connect'), read('unavailable'), read(), push()], sleeps: [1, 2], remote: 'candidate' },
+    { name: 'known timeout and transient 504', plan: [read('timeout'), read('gateway'), read(), push()], sleeps: [1, 2], remote: 'candidate' },
+    { name: 'same candidate push retries', plan: [read(), push('unavailable'), read(), push('rpc'), read(), push()], sleeps: [1, 2], remote: 'candidate' },
+    { name: 'accepted push with lost response', plan: [read(), push('accepted'), read()], remote: 'candidate' },
+    { name: 'permanent ref auth', plan: [read('auth')], fail: true },
+    { name: 'absent ref', plan: [read('absent')], fail: true },
+    { name: 'absent status cannot retry even with transient stderr', plan: [read('absent-transient')], fail: true },
+    { name: 'NUL in error cannot authorize retry', plan: [read('malformed-error')], fail: true },
+    { name: 'uppercase ref', plan: [read('uppercase')], fail: true },
+    { name: 'short ref', plan: [read('short')], fail: true },
+    { name: 'null deletion object ref is not advanced', plan: [read('zero')], fail: true },
+    { name: 'signal exit on read is untrusted', plan: [read('signal')], fail: true },
+    { name: 'unexpected exit on read is untrusted', plan: [read('unexpected-status')], fail: true },
+    { name: 'contradictory HTTP read diagnostic is untrusted', plan: [read('rpc-contradiction')], fail: true },
+    { name: 'wrong reference', plan: [read('wrong-ref')], fail: true },
+    { name: 'space instead of tab', plan: [read('space')], fail: true },
+    { name: 'duplicate reference', plan: [read('duplicate')], fail: true },
+    { name: 'reference without LF', plan: [read('no-lf')], fail: true },
+    { name: 'extra blank ref line', plan: [read('blank-line')], fail: true },
+    { name: 'NUL in reference', plan: [read('nul')], fail: true },
+    { name: 'untrusted partial ref response', plan: [read('partial')], fail: true },
+    { name: 'reference retries exhausted', plan: [read('connect'), read('unavailable'), read('connect')], sleeps: [1, 2], fail: true },
+    ...['auth', 'rejected', 'hook', 'unknown', 'signal', 'unexpected-status', 'rpc-contradiction'].map(action => ({
+      name: `permanent or unknown push ${action}`, plan: [read(), push(action), read()], fail: true
+    })),
+    { name: 'push retries exhausted', plan: [read(), push('unavailable'), read(), push('connect'), read(), push('rpc'), read()], sleeps: [1, 2], fail: true },
+    {
+      name: 'whole-operation maximum network count and delay',
+      plan: [read('connect'), read('unavailable'), read(), push('unavailable'), read('connect'), read('unavailable'), read(),
+        push('connect'), read('connect'), read('unavailable'), read(), push('rpc'), read('connect'), read('unavailable'), read()],
+      sleeps: [1, 2, 1, 2, 1, 1, 2, 2, 1, 2], fail: true
+    },
+    { name: 'post-push reference transient recovers', plan: [read(), push('unavailable'), read('connect'), read(), push()], sleeps: [1, 1], remote: 'candidate' },
+    { name: 'post-push reference unknown', plan: [read(), push('unavailable'), read('duplicate')], fail: true },
+    { name: 'post-push reference retries exhausted', plan: [read(), push('unavailable'), read('connect'), read('unavailable'), read('connect')], sleeps: [1, 2], fail: true },
+    { name: 'initial parent advanced', plan: [read('advanced')], remote: 'advanced' },
+    { name: 'parent advanced after failure', plan: [read(), push('unavailable'), read('advanced')], fail: true, remote: 'advanced' },
+    { name: 'parent advances racing a retry', plan: [read(), push('unavailable'), read(), push('advanced'), read()], sleeps: [1], fail: true, remote: 'advanced' },
+    { name: 'elapsed cutoff preserves mandatory proof', plan: [read(), push('unavailable', 31), read()], fail: true },
+    { name: 'elapsed cutoff still acknowledges accepted candidate', plan: [read(), push('accepted', 31), read()], remote: 'candidate' },
+    { name: 'shared budget spent across reference and push', plan: [read('connect', 28), read(), push('unavailable', 2), read()], sleeps: [1], fail: true },
+    { name: 'elapsed cutoff during wait', plan: [read('unavailable', 28)], sleeps: [1], sleepExtra: 3, fail: true },
+    { name: 'clock regression prevents retry', plan: [read('connect', -1)], fail: true },
+    { name: 'invalid clock prevents retry', plan: [read('connect', 'invalid')], fail: true },
+    { name: 'invalid initial retry clock preserves normal success', plan: [read(), push()], startClock: 'invalid', remote: 'candidate' },
+    { name: 'invalid initial retry clock prevents retry', plan: [read('connect')], startClock: 'invalid', fail: true },
+    { name: 'exact elapsed boundary', plan: [read('connect', 29), read(), push()], sleeps: [1], remote: 'candidate' }
+  ];
+  const repositoryDirectory = path.join(root, 'transport-repository');
+  fs.mkdirSync(repositoryDirectory);
+  const remote = path.join(repositoryDirectory, 'remote.git');
+  const repo = path.join(repositoryDirectory, 'publisher');
+  git(root, 'clone', '--bare', sourceRemote, remote);
+  git(root, 'clone', remote, repo);
+  configure(repo);
+  const capturedParent = git(repo, 'rev-parse', 'HEAD');
+  stageNcaafObservation(repo, capturedParent, '[{"id":"fixture","price":-105}]');
+  git(repo, 'add', '--', 'odds/');
+  const publicationTree = git(repo, 'write-tree');
+
+  for (const [index, fixture] of cases.entries()) {
+    const state = path.join(root, `transport-case-${index}`);
+    fs.mkdirSync(state);
+    // Restore only the disposable local repositories after the preceding case's
+    // exact remote and candidate assertions. Each case starts at the same
+    // immutable parent, without repeating clones or waiting in the test.
+    git(remote, 'update-ref', 'refs/heads/main', capturedParent);
+    git(repo, 'reset', '--hard', capturedParent);
+    if (!fixture.noChange) git(repo, 'read-tree', '--reset', '-u', publicationTree);
+    if (fixture.foreignStage) {
+      fs.writeFileSync(path.join(repo, 'unrelated.txt'), 'Fixture unrelated change');
+      git(repo, 'add', 'unrelated.txt');
+    }
+    const expectedTree = git(repo, 'write-tree');
+    const competitor = path.join(state, 'competitor');
+    let advanced = null;
+    if (fixture.remote === 'advanced') {
+      git(root, 'clone', remote, competitor);
+      configure(competitor);
+      fs.writeFileSync(path.join(competitor, 'code-only.txt'), 'Actual concurrent code commit.');
+      git(competitor, 'add', 'code-only.txt');
+      git(competitor, 'commit', '-m', 'Advance main in a transport retry race');
+      advanced = git(competitor, 'rev-parse', 'HEAD');
+    }
+    fs.writeFileSync(path.join(state, 'plan'), fixture.plan.map(step => step.join('|')).join('\n') + '\n');
+    fs.writeFileSync(path.join(state, 'index'), '0\n');
+    fs.writeFileSync(path.join(state, 'clock'), `${fixture.startClock ?? 1760000000}\n`);
+    fs.writeFileSync(path.join(state, 'log'), '');
+    const env = {
+      ...process.env,
+      ODDS_PUBLICATION_PARENT: capturedParent,
+      PATH: `${shim.bin}${path.delimiter}${process.env.PATH}`,
+      ODDS_RETRY_FIXTURE: state,
+      ODDS_RETRY_REAL_GIT: shim.gitPath,
+      ODDS_RETRY_REAL_DATE: shim.datePath,
+      ODDS_RETRY_REAL_NODE: process.execPath,
+      ODDS_RETRY_VALIDATOR: path.join(__dirname, 'scripts', 'validate-staged-publication.js'),
+      ODDS_RETRY_ORIGINAL_PATH: process.env.PATH,
+      ODDS_RETRY_PARENT: capturedParent,
+      ODDS_RETRY_COMPETITOR: competitor,
+      ODDS_RETRY_SLEEP_EXTRA: String(fixture.sleepExtra ?? 0)
+    };
+    delete env.ODDS_API_KEY;
+    const result = spawnSync('bash', [script], { cwd: repo, encoding: 'utf8', env });
+    assert.equal(result.error, undefined, fixture.name);
+    assert.equal(result.status !== 0, Boolean(fixture.fail), `${fixture.name}: ${result.stderr}`);
+    assert.doesNotMatch(result.stdout + result.stderr, /FIXTURE_REMOTE_CREDENTIAL/, fixture.name);
+    const log = fs.readFileSync(path.join(state, 'log'), 'utf8').trim().split('\n');
+    const network = log.filter(line => line.startsWith('read|') || line.startsWith('push|'));
+    assert.deepEqual(network.map(line => line.split('|')[0]), fixture.plan.map(step => step[0]), fixture.name);
+    assert.deepEqual(log.filter(line => line.startsWith('sleep|')).map(line => Number(line.split('|')[1])), fixture.sleeps ?? [], fixture.name);
+    const candidate = git(repo, 'rev-parse', 'HEAD');
+    const pushed = network.filter(line => line.startsWith('push|'));
+    assert.equal(log.filter(line => line === 'validate').length, fixture.noChange || fixture.foreignStage ? 0 : 1, fixture.name);
+    if (fixture.noChange) assert.match(result.stdout, /No odds changes to commit/);
+    if (fixture.foreignStage) assert.match(result.stderr, /Refusing to publish unrelated staged files/);
+    assert.equal(log.filter(line => line === 'commit').length, pushed.length ? 1 : 0, fixture.name);
+    if (pushed.length) {
+      assert.equal(git(repo, 'rev-parse', 'HEAD^1'), capturedParent, fixture.name);
+      assert.equal(git(repo, 'rev-parse', 'HEAD^{tree}'), expectedTree, fixture.name);
+      assert.ok(pushed.every(line => line === `push|${candidate}:refs/heads/main`), fixture.name);
+    } else {
+      assert.equal(candidate, capturedParent, fixture.name);
+      assert.equal(git(repo, 'write-tree'), expectedTree, fixture.name);
+    }
+    const expectedTip = fixture.remote === 'candidate' ? candidate : fixture.remote === 'advanced' ? advanced : capturedParent;
+    assert.equal(git(remote, 'rev-parse', 'refs/heads/main'), expectedTip, fixture.name);
+  }
+  console.log(`Publication transport retry invariants passed (${cases.length} real local remote fixtures).`);
+}
+
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'odds-publication-'));
 try {
   const remote = path.join(root, 'remote.git');
@@ -150,6 +382,7 @@ try {
   assert.equal(approved.status, 0, approved.stderr);
   const approvedHead = git(remote, 'rev-parse', 'refs/heads/main');
   assert.equal(git(winner, 'rev-parse', 'HEAD^1'), capturedParent);
+  verifyTransportRetries(root, remote);
   const discarded = publish(delayed, capturedParent);
   assert.equal(discarded.status, 0, discarded.stderr);
   assert.match(discarded.stdout, /Discarding this odds publication/);
