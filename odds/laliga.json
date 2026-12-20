@@ -10,23 +10,23 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2026-12-20T14:10:29Z",
+        "last_update": "2026-12-20T14:15:21Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:29Z",
+            "last_update": "2026-12-20T14:15:21Z",
             "outcomes": [
               {
                 "name": "Málaga",
-                "price": 480
+                "price": 10000
               },
               {
                 "name": "Rayo Vallecano",
-                "price": -115
+                "price": -10000
               },
               {
                 "name": "Draw",
-                "price": 175
+                "price": 1800
               }
             ]
           }
@@ -35,23 +35,23 @@
       {
         "key": "fanatics",
         "title": "Fanatics",
-        "last_update": "2026-12-20T14:10:35Z",
+        "last_update": "2026-12-20T14:15:05Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:35Z",
+            "last_update": "2026-12-20T14:15:05Z",
             "outcomes": [
               {
                 "name": "Málaga",
-                "price": 2000
+                "price": 8000
               },
               {
                 "name": "Rayo Vallecano",
-                "price": -575
+                "price": -4000
               },
               {
                 "name": "Draw",
-                "price": 500
+                "price": 1800
               }
             ]
           }
@@ -60,21 +60,39 @@
       {
         "key": "betmgm",
         "title": "BetMGM",
-        "last_update": "2026-12-20T14:10:28Z",
+        "last_update": "2026-12-20T14:15:05Z",
         "markets": [
           {
+            "key": "h2h",
+            "last_update": "2026-12-20T14:15:05Z",
+            "outcomes": [
+              {
+                "name": "Málaga",
+                "price": 6600
+              },
+              {
+                "name": "Rayo Vallecano",
+                "price": -5000
+              },
+              {
+                "name": "Draw",
+                "price": 1750
+              }
+            ]
+          },
+          {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:28Z",
+            "last_update": "2026-12-20T14:15:05Z",
             "outcomes": [
               {
                 "name": "Over",
-                "price": -115,
-                "point": 4.5
+                "price": 105,
+                "point": 5.5
               },
               {
                 "name": "Under",
-                "price": -120,
-                "point": 4.5
+                "price": -150,
+                "point": 5.5
               }
             ]
           }
@@ -83,39 +101,39 @@
       {
         "key": "bovada",
         "title": "Bovada",
-        "last_update": "2026-12-20T14:08:33Z",
+        "last_update": "2026-12-20T14:15:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Málaga",
-                "price": 450
+                "price": 5000
               },
               {
                 "name": "Rayo Vallecano",
-                "price": -121
+                "price": -5000
               },
               {
                 "name": "Draw",
-                "price": 185
+                "price": 1800
               }
             ]
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Over",
-                "price": -110,
-                "point": 3.5
+                "price": 122,
+                "point": 5.5
               },
               {
                 "name": "Under",
-                "price": -110,
-                "point": 3.5
+                "price": -148,
+                "point": 5.5
               }
             ]
           }
@@ -124,23 +142,23 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2026-12-20T14:09:57Z",
+        "last_update": "2026-12-20T14:14:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:09:57Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Málaga",
-                "price": 450
+                "price": 6000
               },
               {
                 "name": "Rayo Vallecano",
-                "price": -110
+                "price": -5000
               },
               {
                 "name": "Draw",
-                "price": 180
+                "price": 1600
               }
             ]
           }
@@ -149,45 +167,45 @@
       {
         "key": "polymarket",
         "title": "Polymarket",
-        "last_update": "2026-12-20T14:10:40Z",
+        "last_update": "2026-12-20T14:15:42Z",
         "sid": "1549427",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:40Z",
+            "last_update": "2026-12-20T14:15:42Z",
             "outcomes": [
               {
                 "name": "Rayo Vallecano",
-                "price": -106,
+                "price": -2757,
                 "sid": "1270700674078782427713964493800189340660897183710181611490670090984557117440"
               },
               {
                 "name": "Draw",
-                "price": 208,
+                "price": 2757,
                 "sid": "1270700674078782427713964493800189340660897183710181611490670090984557117696"
               },
               {
                 "name": "Málaga",
-                "price": 545,
+                "price": 28471,
                 "sid": "1270700674078782427713964493800189340660897183710181611490670090984557117952"
               }
             ]
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:40Z",
+            "last_update": "2026-12-20T14:15:42Z",
             "outcomes": [
               {
                 "name": "Over",
-                "price": 102,
-                "point": 3.5,
-                "sid": "523544555798464182992732270511704188027512041912005574696501290530376777728"
+                "price": 115,
+                "point": 5.5,
+                "sid": "607922469433523921570818631652127804797877656585376148640677153959286145024"
               },
               {
                 "name": "Under",
-                "price": -102,
-                "point": 3.5,
-                "sid": "523544555798464182992732270511704188027512041912005574696501290530376777729"
+                "price": -115,
+                "point": 5.5,
+                "sid": "607922469433523921570818631652127804797877656585376148640677153959286145025"
               }
             ]
           }
@@ -206,11 +224,11 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2026-12-20T14:10:29Z",
+        "last_update": "2026-12-20T14:15:21Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:29Z",
+            "last_update": "2026-12-20T14:15:21Z",
             "outcomes": [
               {
                 "name": "Atlético Madrid",
@@ -218,11 +236,11 @@
               },
               {
                 "name": "Celta Vigo",
-                "price": 290
+                "price": 300
               },
               {
                 "name": "Draw",
-                "price": 240
+                "price": 230
               }
             ]
           }
@@ -231,19 +249,19 @@
       {
         "key": "fanatics",
         "title": "Fanatics",
-        "last_update": "2026-12-20T14:10:35Z",
+        "last_update": "2026-12-20T14:15:05Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:35Z",
+            "last_update": "2026-12-20T14:15:05Z",
             "outcomes": [
               {
                 "name": "Atlético Madrid",
-                "price": 105
+                "price": 100
               },
               {
                 "name": "Celta Vigo",
-                "price": 280
+                "price": 300
               },
               {
                 "name": "Draw",
@@ -256,11 +274,11 @@
       {
         "key": "betmgm",
         "title": "BetMGM",
-        "last_update": "2026-12-20T14:10:28Z",
+        "last_update": "2026-12-20T14:15:05Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:28Z",
+            "last_update": "2026-12-20T14:15:05Z",
             "outcomes": [
               {
                 "name": "Atlético Madrid",
@@ -278,7 +296,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:28Z",
+            "last_update": "2026-12-20T14:15:05Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -297,38 +315,38 @@
       {
         "key": "bovada",
         "title": "Bovada",
-        "last_update": "2026-12-20T14:08:33Z",
+        "last_update": "2026-12-20T14:15:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Atlético Madrid",
-                "price": 104
+                "price": -103
               },
               {
                 "name": "Celta Vigo",
-                "price": 285
+                "price": 300
               },
               {
                 "name": "Draw",
-                "price": 230
+                "price": 235
               }
             ]
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Over",
-                "price": -110,
+                "price": -112,
                 "point": 2.25
               },
               {
                 "name": "Under",
-                "price": -110,
+                "price": -108,
                 "point": 2.25
               }
             ]
@@ -338,23 +356,23 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2026-12-20T14:09:57Z",
+        "last_update": "2026-12-20T14:14:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:09:57Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Atlético Madrid",
-                "price": 105
+                "price": 100
               },
               {
                 "name": "Celta Vigo",
-                "price": 290
+                "price": 300
               },
               {
                 "name": "Draw",
-                "price": 235
+                "price": 240
               }
             ]
           }
@@ -363,11 +381,11 @@
       {
         "key": "betrivers",
         "title": "BetRivers",
-        "last_update": "2026-12-20T14:10:27Z",
+        "last_update": "2026-12-20T14:14:58Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:57Z",
             "outcomes": [
               {
                 "name": "Atlético Madrid",
@@ -385,7 +403,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:57Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -404,29 +422,29 @@
       {
         "key": "betonlineag",
         "title": "BetOnline.ag",
-        "last_update": "2026-12-20T14:09:58Z",
+        "last_update": "2026-12-20T14:14:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:09:58Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Atlético Madrid",
-                "price": 108
+                "price": -107
               },
               {
                 "name": "Celta Vigo",
-                "price": 288
+                "price": 330
               },
               {
                 "name": "Draw",
-                "price": 238
+                "price": 251
               }
             ]
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:09:58Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -445,29 +463,29 @@
       {
         "key": "lowvig",
         "title": "LowVig.ag",
-        "last_update": "2026-12-20T14:10:07Z",
+        "last_update": "2026-12-20T14:15:39Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:07Z",
+            "last_update": "2026-12-20T14:15:39Z",
             "outcomes": [
               {
                 "name": "Atlético Madrid",
-                "price": 108
+                "price": -105
               },
               {
                 "name": "Celta Vigo",
-                "price": 288
+                "price": 322
               },
               {
                 "name": "Draw",
-                "price": 238
+                "price": 250
               }
             ]
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:07Z",
+            "last_update": "2026-12-20T14:15:39Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -486,38 +504,38 @@
       {
         "key": "betus",
         "title": "BetUS",
-        "last_update": "2026-12-20T14:10:35Z",
+        "last_update": "2026-12-20T14:15:13Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:35Z",
+            "last_update": "2026-12-20T14:15:13Z",
             "outcomes": [
               {
                 "name": "Atlético Madrid",
-                "price": 101
+                "price": -102
               },
               {
                 "name": "Celta Vigo",
-                "price": 294
+                "price": 304
               },
               {
                 "name": "Draw",
-                "price": 242
+                "price": 245
               }
             ]
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:35Z",
+            "last_update": "2026-12-20T14:15:13Z",
             "outcomes": [
               {
                 "name": "Over",
-                "price": 127,
+                "price": 126,
                 "point": 2.5
               },
               {
                 "name": "Under",
-                "price": -147,
+                "price": -146,
                 "point": 2.5
               }
             ]
@@ -527,12 +545,12 @@
       {
         "key": "polymarket",
         "title": "Polymarket",
-        "last_update": "2026-12-20T14:10:40Z",
+        "last_update": "2026-12-20T14:15:42Z",
         "sid": "1550101",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:40Z",
+            "last_update": "2026-12-20T14:15:42Z",
             "outcomes": [
               {
                 "name": "Celta Vigo",
@@ -553,7 +571,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:40Z",
+            "last_update": "2026-12-20T14:15:42Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -584,11 +602,11 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2026-12-20T14:10:29Z",
+        "last_update": "2026-12-20T14:15:21Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:29Z",
+            "last_update": "2026-12-20T14:15:21Z",
             "outcomes": [
               {
                 "name": "Alavés",
@@ -609,11 +627,11 @@
       {
         "key": "fanatics",
         "title": "Fanatics",
-        "last_update": "2026-12-20T14:10:35Z",
+        "last_update": "2026-12-20T14:15:05Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:35Z",
+            "last_update": "2026-12-20T14:15:05Z",
             "outcomes": [
               {
                 "name": "Alavés",
@@ -634,11 +652,11 @@
       {
         "key": "betmgm",
         "title": "BetMGM",
-        "last_update": "2026-12-20T14:10:28Z",
+        "last_update": "2026-12-20T14:15:05Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:28Z",
+            "last_update": "2026-12-20T14:15:05Z",
             "outcomes": [
               {
                 "name": "Alavés",
@@ -656,7 +674,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:28Z",
+            "last_update": "2026-12-20T14:15:05Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -675,11 +693,11 @@
       {
         "key": "bovada",
         "title": "Bovada",
-        "last_update": "2026-12-20T14:08:33Z",
+        "last_update": "2026-12-20T14:15:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Alavés",
@@ -697,7 +715,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -716,11 +734,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2026-12-20T14:09:57Z",
+        "last_update": "2026-12-20T14:14:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:09:57Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Alavés",
@@ -741,11 +759,11 @@
       {
         "key": "betrivers",
         "title": "BetRivers",
-        "last_update": "2026-12-20T14:10:27Z",
+        "last_update": "2026-12-20T14:14:58Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:57Z",
             "outcomes": [
               {
                 "name": "Alavés",
@@ -763,7 +781,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:57Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -782,11 +800,11 @@
       {
         "key": "betonlineag",
         "title": "BetOnline.ag",
-        "last_update": "2026-12-20T14:09:58Z",
+        "last_update": "2026-12-20T14:14:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:09:58Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Alavés",
@@ -804,7 +822,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:09:58Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -823,11 +841,11 @@
       {
         "key": "lowvig",
         "title": "LowVig.ag",
-        "last_update": "2026-12-20T14:10:07Z",
+        "last_update": "2026-12-20T14:15:39Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:07Z",
+            "last_update": "2026-12-20T14:15:39Z",
             "outcomes": [
               {
                 "name": "Alavés",
@@ -845,7 +863,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:07Z",
+            "last_update": "2026-12-20T14:15:39Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -864,11 +882,11 @@
       {
         "key": "betus",
         "title": "BetUS",
-        "last_update": "2026-12-20T14:10:35Z",
+        "last_update": "2026-12-20T14:15:13Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:35Z",
+            "last_update": "2026-12-20T14:15:13Z",
             "outcomes": [
               {
                 "name": "Alavés",
@@ -886,7 +904,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:35Z",
+            "last_update": "2026-12-20T14:15:13Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -905,12 +923,12 @@
       {
         "key": "polymarket",
         "title": "Polymarket",
-        "last_update": "2026-12-20T14:10:40Z",
+        "last_update": "2026-12-20T14:15:42Z",
         "sid": "1550590",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:40Z",
+            "last_update": "2026-12-20T14:15:42Z",
             "outcomes": [
               {
                 "name": "Alavés",
@@ -931,7 +949,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:40Z",
+            "last_update": "2026-12-20T14:15:42Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -962,11 +980,11 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2026-12-20T14:10:29Z",
+        "last_update": "2026-12-20T14:15:21Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:29Z",
+            "last_update": "2026-12-20T14:15:21Z",
             "outcomes": [
               {
                 "name": "Getafe",
@@ -987,11 +1005,11 @@
       {
         "key": "fanatics",
         "title": "Fanatics",
-        "last_update": "2026-12-20T14:10:35Z",
+        "last_update": "2026-12-20T14:15:05Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:35Z",
+            "last_update": "2026-12-20T14:15:05Z",
             "outcomes": [
               {
                 "name": "Getafe",
@@ -1012,11 +1030,11 @@
       {
         "key": "betmgm",
         "title": "BetMGM",
-        "last_update": "2026-12-20T14:10:28Z",
+        "last_update": "2026-12-20T14:15:05Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:28Z",
+            "last_update": "2026-12-20T14:15:05Z",
             "outcomes": [
               {
                 "name": "Getafe",
@@ -1034,7 +1052,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:28Z",
+            "last_update": "2026-12-20T14:15:05Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1053,11 +1071,11 @@
       {
         "key": "bovada",
         "title": "Bovada",
-        "last_update": "2026-12-20T14:08:33Z",
+        "last_update": "2026-12-20T14:15:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Getafe",
@@ -1075,7 +1093,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1094,11 +1112,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2026-12-20T14:09:57Z",
+        "last_update": "2026-12-20T14:14:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:09:57Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Getafe",
@@ -1119,11 +1137,11 @@
       {
         "key": "betrivers",
         "title": "BetRivers",
-        "last_update": "2026-12-20T14:10:27Z",
+        "last_update": "2026-12-20T14:14:58Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:57Z",
             "outcomes": [
               {
                 "name": "Getafe",
@@ -1141,7 +1159,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:57Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1160,11 +1178,11 @@
       {
         "key": "betonlineag",
         "title": "BetOnline.ag",
-        "last_update": "2026-12-20T14:09:58Z",
+        "last_update": "2026-12-20T14:14:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:09:58Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Getafe",
@@ -1182,7 +1200,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:09:58Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1201,11 +1219,11 @@
       {
         "key": "lowvig",
         "title": "LowVig.ag",
-        "last_update": "2026-12-20T14:10:07Z",
+        "last_update": "2026-12-20T14:15:39Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:07Z",
+            "last_update": "2026-12-20T14:15:39Z",
             "outcomes": [
               {
                 "name": "Getafe",
@@ -1223,7 +1241,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:07Z",
+            "last_update": "2026-12-20T14:15:39Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1242,11 +1260,11 @@
       {
         "key": "betus",
         "title": "BetUS",
-        "last_update": "2026-12-20T14:10:35Z",
+        "last_update": "2026-12-20T14:15:13Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:35Z",
+            "last_update": "2026-12-20T14:15:13Z",
             "outcomes": [
               {
                 "name": "Getafe",
@@ -1264,16 +1282,16 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:35Z",
+            "last_update": "2026-12-20T14:15:13Z",
             "outcomes": [
               {
                 "name": "Over",
-                "price": 110,
+                "price": 107,
                 "point": 2.5
               },
               {
                 "name": "Under",
-                "price": -130,
+                "price": -127,
                 "point": 2.5
               }
             ]
@@ -1283,12 +1301,12 @@
       {
         "key": "polymarket",
         "title": "Polymarket",
-        "last_update": "2026-12-20T14:10:40Z",
+        "last_update": "2026-12-20T14:15:42Z",
         "sid": "1550589",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:40Z",
+            "last_update": "2026-12-20T14:15:42Z",
             "outcomes": [
               {
                 "name": "Getafe",
@@ -1309,7 +1327,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:40Z",
+            "last_update": "2026-12-20T14:15:42Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1340,11 +1358,11 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2026-12-20T14:10:29Z",
+        "last_update": "2026-12-20T14:15:21Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:29Z",
+            "last_update": "2026-12-20T14:15:21Z",
             "outcomes": [
               {
                 "name": "Deportivo La Coruña",
@@ -1365,11 +1383,11 @@
       {
         "key": "fanatics",
         "title": "Fanatics",
-        "last_update": "2026-12-20T14:10:35Z",
+        "last_update": "2026-12-20T14:15:05Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:35Z",
+            "last_update": "2026-12-20T14:15:05Z",
             "outcomes": [
               {
                 "name": "Deportivo La Coruña",
@@ -1390,11 +1408,11 @@
       {
         "key": "betmgm",
         "title": "BetMGM",
-        "last_update": "2026-12-20T14:10:28Z",
+        "last_update": "2026-12-20T14:15:05Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:28Z",
+            "last_update": "2026-12-20T14:15:05Z",
             "outcomes": [
               {
                 "name": "Deportivo La Coruña",
@@ -1412,7 +1430,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:28Z",
+            "last_update": "2026-12-20T14:15:05Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1431,11 +1449,11 @@
       {
         "key": "bovada",
         "title": "Bovada",
-        "last_update": "2026-12-20T14:08:33Z",
+        "last_update": "2026-12-20T14:15:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Deportivo La Coruña",
@@ -1453,7 +1471,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1472,11 +1490,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2026-12-20T14:09:57Z",
+        "last_update": "2026-12-20T14:14:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:09:57Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Deportivo La Coruña",
@@ -1497,11 +1515,11 @@
       {
         "key": "betrivers",
         "title": "BetRivers",
-        "last_update": "2026-12-20T14:10:27Z",
+        "last_update": "2026-12-20T14:14:58Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:57Z",
             "outcomes": [
               {
                 "name": "Deportivo La Coruña",
@@ -1519,7 +1537,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:57Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1538,11 +1556,11 @@
       {
         "key": "lowvig",
         "title": "LowVig.ag",
-        "last_update": "2026-12-20T14:10:07Z",
+        "last_update": "2026-12-20T14:15:39Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:07Z",
+            "last_update": "2026-12-20T14:15:39Z",
             "outcomes": [
               {
                 "name": "Deportivo La Coruña",
@@ -1560,7 +1578,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:07Z",
+            "last_update": "2026-12-20T14:15:39Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1579,11 +1597,11 @@
       {
         "key": "betonlineag",
         "title": "BetOnline.ag",
-        "last_update": "2026-12-20T14:09:58Z",
+        "last_update": "2026-12-20T14:14:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:09:58Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Deportivo La Coruña",
@@ -1601,7 +1619,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:09:58Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1620,19 +1638,19 @@
       {
         "key": "betus",
         "title": "BetUS",
-        "last_update": "2026-12-20T14:10:35Z",
+        "last_update": "2026-12-20T14:15:13Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:35Z",
+            "last_update": "2026-12-20T14:15:13Z",
             "outcomes": [
               {
                 "name": "Deportivo La Coruña",
-                "price": 1184
+                "price": 1183
               },
               {
                 "name": "Real Madrid",
-                "price": -517
+                "price": -516
               },
               {
                 "name": "Draw",
@@ -1642,7 +1660,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:35Z",
+            "last_update": "2026-12-20T14:15:13Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1661,12 +1679,12 @@
       {
         "key": "polymarket",
         "title": "Polymarket",
-        "last_update": "2026-12-20T14:10:40Z",
+        "last_update": "2026-12-20T14:15:42Z",
         "sid": "1551290",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:40Z",
+            "last_update": "2026-12-20T14:15:42Z",
             "outcomes": [
               {
                 "name": "Deportivo La Coruña",
@@ -1687,7 +1705,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:40Z",
+            "last_update": "2026-12-20T14:15:42Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1718,11 +1736,11 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2026-12-20T14:10:29Z",
+        "last_update": "2026-12-20T14:15:21Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:29Z",
+            "last_update": "2026-12-20T14:15:21Z",
             "outcomes": [
               {
                 "name": "Athletic Bilbao",
@@ -1743,11 +1761,11 @@
       {
         "key": "bovada",
         "title": "Bovada",
-        "last_update": "2026-12-20T14:08:33Z",
+        "last_update": "2026-12-20T14:15:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Athletic Bilbao",
@@ -1765,7 +1783,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1784,11 +1802,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2026-12-20T14:09:57Z",
+        "last_update": "2026-12-20T14:14:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:09:57Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Athletic Bilbao",
@@ -1809,11 +1827,11 @@
       {
         "key": "fanatics",
         "title": "Fanatics",
-        "last_update": "2026-12-20T14:10:35Z",
+        "last_update": "2026-12-20T14:15:05Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:35Z",
+            "last_update": "2026-12-20T14:15:05Z",
             "outcomes": [
               {
                 "name": "Athletic Bilbao",
@@ -1834,11 +1852,11 @@
       {
         "key": "betrivers",
         "title": "BetRivers",
-        "last_update": "2026-12-20T14:10:27Z",
+        "last_update": "2026-12-20T14:14:58Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:57Z",
             "outcomes": [
               {
                 "name": "Athletic Bilbao",
@@ -1856,7 +1874,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:57Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1875,11 +1893,11 @@
       {
         "key": "betmgm",
         "title": "BetMGM",
-        "last_update": "2026-12-20T14:10:28Z",
+        "last_update": "2026-12-20T14:15:05Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:28Z",
+            "last_update": "2026-12-20T14:15:05Z",
             "outcomes": [
               {
                 "name": "Athletic Bilbao",
@@ -1897,7 +1915,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:28Z",
+            "last_update": "2026-12-20T14:15:05Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1916,11 +1934,11 @@
       {
         "key": "betus",
         "title": "BetUS",
-        "last_update": "2026-12-20T14:10:35Z",
+        "last_update": "2026-12-20T14:15:13Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:35Z",
+            "last_update": "2026-12-20T14:15:13Z",
             "outcomes": [
               {
                 "name": "Athletic Bilbao",
@@ -1938,16 +1956,16 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:35Z",
+            "last_update": "2026-12-20T14:15:13Z",
             "outcomes": [
               {
                 "name": "Over",
-                "price": -137,
+                "price": -150,
                 "point": 2.5
               },
               {
                 "name": "Under",
-                "price": 117,
+                "price": 130,
                 "point": 2.5
               }
             ]
@@ -1957,11 +1975,11 @@
       {
         "key": "lowvig",
         "title": "LowVig.ag",
-        "last_update": "2026-12-20T14:10:07Z",
+        "last_update": "2026-12-20T14:15:39Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:07Z",
+            "last_update": "2026-12-20T14:15:39Z",
             "outcomes": [
               {
                 "name": "Athletic Bilbao",
@@ -1979,7 +1997,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:07Z",
+            "last_update": "2026-12-20T14:15:39Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1998,11 +2016,11 @@
       {
         "key": "betonlineag",
         "title": "BetOnline.ag",
-        "last_update": "2026-12-20T14:09:58Z",
+        "last_update": "2026-12-20T14:14:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:09:58Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Athletic Bilbao",
@@ -2020,7 +2038,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:09:58Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2039,12 +2057,12 @@
       {
         "key": "polymarket",
         "title": "Polymarket",
-        "last_update": "2026-12-20T14:10:40Z",
+        "last_update": "2026-12-20T14:15:42Z",
         "sid": "1556726",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:40Z",
+            "last_update": "2026-12-20T14:15:42Z",
             "outcomes": [
               {
                 "name": "Athletic Bilbao",
@@ -2065,7 +2083,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:40Z",
+            "last_update": "2026-12-20T14:15:42Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2096,11 +2114,11 @@
       {
         "key": "betrivers",
         "title": "BetRivers",
-        "last_update": "2026-12-20T14:10:27Z",
+        "last_update": "2026-12-20T14:14:58Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:57Z",
             "outcomes": [
               {
                 "name": "Atlético Madrid",
@@ -2118,7 +2136,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:57Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2137,11 +2155,11 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2026-12-20T14:10:29Z",
+        "last_update": "2026-12-20T14:15:21Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:29Z",
+            "last_update": "2026-12-20T14:15:21Z",
             "outcomes": [
               {
                 "name": "Atlético Madrid",
@@ -2162,11 +2180,11 @@
       {
         "key": "bovada",
         "title": "Bovada",
-        "last_update": "2026-12-20T14:08:33Z",
+        "last_update": "2026-12-20T14:15:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Atlético Madrid",
@@ -2184,7 +2202,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2203,11 +2221,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2026-12-20T14:09:57Z",
+        "last_update": "2026-12-20T14:14:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:09:57Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Atlético Madrid",
@@ -2228,11 +2246,11 @@
       {
         "key": "fanatics",
         "title": "Fanatics",
-        "last_update": "2026-12-20T14:10:35Z",
+        "last_update": "2026-12-20T14:15:05Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:35Z",
+            "last_update": "2026-12-20T14:15:05Z",
             "outcomes": [
               {
                 "name": "Atlético Madrid",
@@ -2263,11 +2281,11 @@
       {
         "key": "betrivers",
         "title": "BetRivers",
-        "last_update": "2026-12-20T14:10:27Z",
+        "last_update": "2026-12-20T14:14:58Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:57Z",
             "outcomes": [
               {
                 "name": "Levante",
@@ -2285,7 +2303,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:57Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2304,11 +2322,11 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2026-12-20T14:10:29Z",
+        "last_update": "2026-12-20T14:15:21Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:29Z",
+            "last_update": "2026-12-20T14:15:21Z",
             "outcomes": [
               {
                 "name": "Levante",
@@ -2329,11 +2347,11 @@
       {
         "key": "bovada",
         "title": "Bovada",
-        "last_update": "2026-12-20T14:08:33Z",
+        "last_update": "2026-12-20T14:15:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Levante",
@@ -2351,7 +2369,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2370,11 +2388,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2026-12-20T14:09:57Z",
+        "last_update": "2026-12-20T14:14:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:09:57Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Levante",
@@ -2395,11 +2413,11 @@
       {
         "key": "fanatics",
         "title": "Fanatics",
-        "last_update": "2026-12-20T14:10:35Z",
+        "last_update": "2026-12-20T14:15:05Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:35Z",
+            "last_update": "2026-12-20T14:15:05Z",
             "outcomes": [
               {
                 "name": "Levante",
@@ -2430,11 +2448,11 @@
       {
         "key": "betrivers",
         "title": "BetRivers",
-        "last_update": "2026-12-20T14:10:27Z",
+        "last_update": "2026-12-20T14:14:58Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:57Z",
             "outcomes": [
               {
                 "name": "CA Osasuna",
@@ -2452,7 +2470,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:57Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2471,11 +2489,11 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2026-12-20T14:10:29Z",
+        "last_update": "2026-12-20T14:15:21Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:29Z",
+            "last_update": "2026-12-20T14:15:21Z",
             "outcomes": [
               {
                 "name": "CA Osasuna",
@@ -2496,11 +2514,11 @@
       {
         "key": "bovada",
         "title": "Bovada",
-        "last_update": "2026-12-20T14:08:33Z",
+        "last_update": "2026-12-20T14:15:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "CA Osasuna",
@@ -2518,7 +2536,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2537,11 +2555,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2026-12-20T14:09:57Z",
+        "last_update": "2026-12-20T14:14:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:09:57Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "CA Osasuna",
@@ -2562,11 +2580,11 @@
       {
         "key": "fanatics",
         "title": "Fanatics",
-        "last_update": "2026-12-20T14:10:35Z",
+        "last_update": "2026-12-20T14:15:05Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:35Z",
+            "last_update": "2026-12-20T14:15:05Z",
             "outcomes": [
               {
                 "name": "CA Osasuna",
@@ -2597,11 +2615,11 @@
       {
         "key": "betrivers",
         "title": "BetRivers",
-        "last_update": "2026-12-20T14:10:27Z",
+        "last_update": "2026-12-20T14:14:58Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:57Z",
             "outcomes": [
               {
                 "name": "Barcelona",
@@ -2619,7 +2637,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:57Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2638,11 +2656,11 @@
       {
         "key": "bovada",
         "title": "Bovada",
-        "last_update": "2026-12-20T14:08:33Z",
+        "last_update": "2026-12-20T14:15:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Barcelona",
@@ -2660,7 +2678,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2679,11 +2697,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2026-12-20T14:09:57Z",
+        "last_update": "2026-12-20T14:14:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:09:57Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Barcelona",
@@ -2704,11 +2722,11 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2026-12-20T14:10:29Z",
+        "last_update": "2026-12-20T14:15:21Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:29Z",
+            "last_update": "2026-12-20T14:15:21Z",
             "outcomes": [
               {
                 "name": "Barcelona",
@@ -2729,11 +2747,11 @@
       {
         "key": "fanatics",
         "title": "Fanatics",
-        "last_update": "2026-12-20T14:10:35Z",
+        "last_update": "2026-12-20T14:15:05Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:35Z",
+            "last_update": "2026-12-20T14:15:05Z",
             "outcomes": [
               {
                 "name": "Barcelona",
@@ -2764,11 +2782,11 @@
       {
         "key": "betrivers",
         "title": "BetRivers",
-        "last_update": "2026-12-20T14:10:27Z",
+        "last_update": "2026-12-20T14:14:58Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:57Z",
             "outcomes": [
               {
                 "name": "Sevilla",
@@ -2786,7 +2804,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:57Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2805,11 +2823,11 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2026-12-20T14:10:29Z",
+        "last_update": "2026-12-20T14:15:21Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:29Z",
+            "last_update": "2026-12-20T14:15:21Z",
             "outcomes": [
               {
                 "name": "Sevilla",
@@ -2830,11 +2848,11 @@
       {
         "key": "bovada",
         "title": "Bovada",
-        "last_update": "2026-12-20T14:08:33Z",
+        "last_update": "2026-12-20T14:15:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Sevilla",
@@ -2852,7 +2870,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2871,11 +2889,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2026-12-20T14:09:57Z",
+        "last_update": "2026-12-20T14:14:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:09:57Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Sevilla",
@@ -2906,11 +2924,11 @@
       {
         "key": "betrivers",
         "title": "BetRivers",
-        "last_update": "2026-12-20T14:10:27Z",
+        "last_update": "2026-12-20T14:14:58Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:58Z",
             "outcomes": [
               {
                 "name": "Getafe",
@@ -2928,7 +2946,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:58Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2947,11 +2965,11 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2026-12-20T14:10:29Z",
+        "last_update": "2026-12-20T14:15:21Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:29Z",
+            "last_update": "2026-12-20T14:15:21Z",
             "outcomes": [
               {
                 "name": "Getafe",
@@ -2972,11 +2990,11 @@
       {
         "key": "bovada",
         "title": "Bovada",
-        "last_update": "2026-12-20T14:08:33Z",
+        "last_update": "2026-12-20T14:15:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Getafe",
@@ -2994,7 +3012,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3013,11 +3031,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2026-12-20T14:09:57Z",
+        "last_update": "2026-12-20T14:14:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:09:57Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Getafe",
@@ -3048,11 +3066,11 @@
       {
         "key": "betrivers",
         "title": "BetRivers",
-        "last_update": "2026-12-20T14:10:27Z",
+        "last_update": "2026-12-20T14:14:58Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:58Z",
             "outcomes": [
               {
                 "name": "Athletic Bilbao",
@@ -3070,7 +3088,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:58Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3089,11 +3107,11 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2026-12-20T14:10:29Z",
+        "last_update": "2026-12-20T14:15:21Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:29Z",
+            "last_update": "2026-12-20T14:15:21Z",
             "outcomes": [
               {
                 "name": "Athletic Bilbao",
@@ -3114,11 +3132,11 @@
       {
         "key": "bovada",
         "title": "Bovada",
-        "last_update": "2026-12-20T14:08:33Z",
+        "last_update": "2026-12-20T14:15:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Athletic Bilbao",
@@ -3136,7 +3154,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3155,11 +3173,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2026-12-20T14:09:57Z",
+        "last_update": "2026-12-20T14:14:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:09:57Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Athletic Bilbao",
@@ -3190,11 +3208,11 @@
       {
         "key": "betrivers",
         "title": "BetRivers",
-        "last_update": "2026-12-20T14:10:27Z",
+        "last_update": "2026-12-20T14:14:58Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:58Z",
             "outcomes": [
               {
                 "name": "Elche CF",
@@ -3212,7 +3230,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:58Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3231,19 +3249,19 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2026-12-20T14:10:29Z",
+        "last_update": "2026-12-20T14:15:21Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:29Z",
+            "last_update": "2026-12-20T14:15:21Z",
             "outcomes": [
               {
                 "name": "Elche CF",
-                "price": 165
+                "price": 155
               },
               {
                 "name": "Málaga",
-                "price": 150
+                "price": 160
               },
               {
                 "name": "Draw",
@@ -3256,19 +3274,19 @@
       {
         "key": "bovada",
         "title": "Bovada",
-        "last_update": "2026-12-20T14:08:33Z",
+        "last_update": "2026-12-20T14:15:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Elche CF",
-                "price": 168
+                "price": 160
               },
               {
                 "name": "Málaga",
-                "price": 153
+                "price": 161
               },
               {
                 "name": "Draw",
@@ -3278,7 +3296,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3297,11 +3315,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2026-12-20T14:09:57Z",
+        "last_update": "2026-12-20T14:14:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:09:57Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Elche CF",
@@ -3332,11 +3350,11 @@
       {
         "key": "betrivers",
         "title": "BetRivers",
-        "last_update": "2026-12-20T14:10:27Z",
+        "last_update": "2026-12-20T14:14:58Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:58Z",
             "outcomes": [
               {
                 "name": "Celta Vigo",
@@ -3354,7 +3372,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:58Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3373,11 +3391,11 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2026-12-20T14:10:29Z",
+        "last_update": "2026-12-20T14:15:21Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:29Z",
+            "last_update": "2026-12-20T14:15:21Z",
             "outcomes": [
               {
                 "name": "Celta Vigo",
@@ -3398,11 +3416,11 @@
       {
         "key": "bovada",
         "title": "Bovada",
-        "last_update": "2026-12-20T14:08:33Z",
+        "last_update": "2026-12-20T14:15:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Celta Vigo",
@@ -3420,7 +3438,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3439,11 +3457,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2026-12-20T14:09:57Z",
+        "last_update": "2026-12-20T14:14:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:09:57Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Celta Vigo",
@@ -3474,11 +3492,11 @@
       {
         "key": "betrivers",
         "title": "BetRivers",
-        "last_update": "2026-12-20T14:10:27Z",
+        "last_update": "2026-12-20T14:14:58Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:58Z",
             "outcomes": [
               {
                 "name": "Alavés",
@@ -3496,7 +3514,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:10:27Z",
+            "last_update": "2026-12-20T14:14:58Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3515,11 +3533,11 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2026-12-20T14:10:29Z",
+        "last_update": "2026-12-20T14:15:21Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:10:29Z",
+            "last_update": "2026-12-20T14:15:21Z",
             "outcomes": [
               {
                 "name": "Alavés",
@@ -3540,11 +3558,11 @@
       {
         "key": "bovada",
         "title": "Bovada",
-        "last_update": "2026-12-20T14:08:33Z",
+        "last_update": "2026-12-20T14:15:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Alavés",
@@ -3562,7 +3580,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2026-12-20T14:08:33Z",
+            "last_update": "2026-12-20T14:15:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3581,11 +3599,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2026-12-20T14:09:57Z",
+        "last_update": "2026-12-20T14:14:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2026-12-20T14:09:57Z",
+            "last_update": "2026-12-20T14:14:31Z",
             "outcomes": [
               {
                 "name": "Alavés",
