@@ -934,6 +934,7 @@ async function testFetchCompletionTimestamps() {
   const providerUpdatedAt = '2026-08-02T16:00:03Z';
   const marketUpdatedAt = '2026-08-02T16:00:04Z';
   const gammaObservedAt = '2026-08-02T16:00:06.789Z';
+  const gammaQuoteTimestamp = '2026-08-02T16:00:06Z';
   const providerBook = {
     ...usDraftKings,
     last_update: providerUpdatedAt,
@@ -943,7 +944,8 @@ async function testFetchCompletionTimestamps() {
   const configs = [epl, { ...nfl, includePreseason: true }, mlb];
   for (const [index, config] of configs.entries()) {
     let clock = nowIso;
-    const finishedAt = new Date(Date.parse(completedAt) + 1000 * index).toISOString();
+    const finishedAt = config === epl ? '2026-08-02T16:00:06.950Z'
+      : new Date(Date.parse(completedAt) + 1000 * index).toISOString();
     const writes = [];
     const result = await fetchOdds(config, {
       now: () => new Date(clock),
@@ -975,10 +977,12 @@ async function testFetchCompletionTimestamps() {
     if (config === epl) {
       const [usBook, gammaBook] = writes[0][0].bookmakers;
       assert.deepEqual(usBook, providerBook);
-      assert.equal(gammaBook.last_update, gammaObservedAt);
+      assert.equal(gammaBook.last_update, gammaQuoteTimestamp);
       assert.ok(gammaBook.markets.length > 0);
-      assert.ok(gammaBook.markets.every(market => market.last_update === gammaObservedAt));
+      assert.ok(gammaBook.markets.every(market => market.last_update === gammaQuoteTimestamp));
       assert.ok(Date.parse(gammaObservedAt) < Date.parse(summary.lastFetched));
+      const gitCommitSecond = Math.floor(Date.parse(summary.lastFetched) / 1000) * 1000;
+      assert.ok(Date.parse(gammaBook.last_update) <= gitCommitSecond);
     } else {
       assert.deepEqual(writes[0], []);
       assert.equal(summary.gameCount, 0);

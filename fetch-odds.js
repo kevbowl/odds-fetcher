@@ -897,7 +897,10 @@ function findMatchingGammaEvent(game, events) {
   return matches[0].event;
 }
 
-function mergeGammaPolymarketBookmakers(usGames, gammaEvents, markets, observedAt = new Date().toISOString()) {
+function mergeGammaPolymarketBookmakers(usGames, gammaEvents, markets, observedAt = new Date()) {
+  // Keep the published quote clock at Git's second precision so an observation
+  // in the commit's final fractional second remains compatible with its timestamp.
+  const quoteObservedAt = isoTimestamp(observedAt);
   const primaryEvents = (Array.isArray(gammaEvents) ? gammaEvents : [])
     .filter(isPrimaryGammaGameEvent);
   const synthetic = (Array.isArray(usGames) ? usGames : [])
@@ -909,7 +912,7 @@ function mergeGammaPolymarketBookmakers(usGames, gammaEvents, markets, observedA
           withSupplementalGammaMarkets(event, gammaEvents, markets),
           game,
           markets,
-          observedAt
+          quoteObservedAt
         );
         if (!book) return null;
         return { id: game.id, bookmakers: [book] };
@@ -973,7 +976,7 @@ async function attachGammaPolymarket(sport, sportKey, usGames, markets, request,
     const gammaEvents = await fetchGammaEvents(sportKey, request, getCommenceTimeRange(games));
     // The Gamma prices have been collected by this time. Use one conservative
     // local observation timestamp for every synthetic book and market.
-    const merged = mergeGammaPolymarketBookmakers(games, gammaEvents, markets, now().toISOString());
+    const merged = mergeGammaPolymarketBookmakers(games, gammaEvents, markets, now());
     const polymarketGameCount = merged.filter(
       game => findBookmaker(game.bookmakers, POLYMARKET_BOOKMAKER_KEY)
     ).length;

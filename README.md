@@ -66,12 +66,12 @@ Live files include every US-region sportsbook. The excerpts below keep one US bo
     {
       "key": "polymarket",
       "title": "Polymarket",
-      "last_update": "2026-09-19T09:55:24.125Z",
+      "last_update": "2026-09-19T09:55:24Z",
       "sid": "827181",
       "markets": [
         {
           "key": "h2h",
-          "last_update": "2026-09-19T09:55:24.125Z",
+          "last_update": "2026-09-19T09:55:24Z",
           "outcomes": [
             {"name": "Minnesota Vikings", "price": 199, "sid": "14179870506260397153360889305482131481742900211448738393022157488041699646758"},
             {"name": "Chicago Bears", "price": -199, "sid": "87419678683693163900726344026250582268274683976262936197752440741634418461512"}
@@ -79,7 +79,7 @@ Live files include every US-region sportsbook. The excerpts below keep one US bo
         },
         {
           "key": "spreads",
-          "last_update": "2026-09-19T09:55:24.125Z",
+          "last_update": "2026-09-19T09:55:24Z",
           "outcomes": [
             {"name": "Chicago Bears", "price": 102, "sid": "5336290554606110173497389487867652338741637743197066362266388025938735836464", "point": -4.5},
             {"name": "Minnesota Vikings", "price": -102, "sid": "64681445124749753063425190177509719812527301014672174782673511576640338135021", "point": 4.5}
@@ -87,7 +87,7 @@ Live files include every US-region sportsbook. The excerpts below keep one US bo
         },
         {
           "key": "totals",
-          "last_update": "2026-09-19T09:55:24.125Z",
+          "last_update": "2026-09-19T09:55:24Z",
           "outcomes": [
             {"name": "Over", "price": -106, "sid": "76363249597109605412887381146535562542163672373714852310023988938354295936970", "point": 47.5},
             {"name": "Under", "price": 106, "sid": "42795583281594762287054165249968120202790415790036742373415970962917593606241", "point": 47.5}
@@ -128,12 +128,12 @@ Live files include every US-region sportsbook. The excerpts below keep one US bo
     {
       "key": "polymarket",
       "title": "Polymarket",
-      "last_update": "2026-09-19T09:55:24.125Z",
+      "last_update": "2026-09-19T09:55:24Z",
       "sid": "973629",
       "markets": [
         {
           "key": "h2h",
-          "last_update": "2026-09-19T09:55:24.125Z",
+          "last_update": "2026-09-19T09:55:24Z",
           "outcomes": [
             {"name": "Tottenham Hotspur", "price": -102, "sid": "110224733210041131679014459885672088479785652252594597634309518568227972935874"},
             {"name": "Draw", "price": 277, "sid": "112472234277593329441809935457825874883960516422397922796962048352846886451118"},
@@ -315,7 +315,7 @@ After collection requests settle, a single free `/sports` check refreshes the su
 
 League files are compact core-odds arrays in the Odds API v4 shape. The shared publication serializer allowlists event identity, teams, start time, book/market identity, quote timestamps, selection, price, point and source token ids. Unknown provider fields and nested dumps are discarded; supported scalar fields are bounded to 2 KiB UTF-8, each published file to 8 MiB, and event/book/market/outcome collections to 4,096/128/32/128 entries. A bound violation fails that league publication and keeps its last good file. No historical or raw response archive is added. US books keep the core shape. When Gamma matches, `"key": "polymarket"` is one more bookmaker on the same game (see [Example payloads](#example-payloads)). Outcome names on that book use the Odds API home/away labels (and soccer `Draw`). Outcome `sid` is the Polymarket CLOB token; book `sid` is the Gamma event id.
 
-For US sportsbooks, `last_update` preserves the timestamps supplied by the provider. Use the market's `last_update` when present, with the bookmaker's `last_update` as a fallback. Quotes in the same league snapshot may have different update times. Polymarket timestamps are assigned locally by the fetcher. New snapshots use a single observation timestamp for Polymarket books and markets after collecting the league's Gamma pages. Older snapshots used local merge times. Prices may have changed before these observations.
+For US sportsbooks, `last_update` preserves the timestamps supplied by the provider. Use the market's `last_update` when present, with the bookmaker's `last_update` as a fallback. Quotes in the same league snapshot may have different update times. Polymarket books and markets share a local observation timestamp after the league's Gamma pages are collected, at second precision for compatibility with Git snapshot clocks. Older snapshots used local merge times. Prices may have changed before these observations.
 
 `odds/summary.json` is the freshness record. The example shows its per-league receipts.
 
