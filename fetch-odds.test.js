@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const { execFileSync, spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -20,6 +21,7 @@ const {
   serializeCoreOdds,
   writeFileAtomically,
   fetchOdds,
+  getLastFetchStartedAt,
   isPrimaryGammaGameEvent,
   isSportActive,
   isSportDue,
@@ -35,6 +37,7 @@ const {
   selectSportsWithinQuota,
   teamMatches
 } = require('./fetch-odds');
+const { artifactDigest } = require('./publication-order');
 
 const sport = { sport: 'WNBA', fileName: 'wnba' };
 const previous = {
@@ -45,13 +48,16 @@ const previous = {
   lastError: null
 };
 const nowIso = '2026-08-02T16:00:00.000Z';
+const completedAt = '2026-08-02T16:00:08.123Z';
 
 const success = buildSummarySport(sport, {
   sport: 'WNBA',
   gameCount: 7,
+  completedAt,
   debug: { warning: null }
 }, previous, nowIso);
-assert.equal(success.lastFetched, nowIso);
+assert.equal(success.lastFetched, completedAt);
+assert.equal(success.lastFetchStartedAt, nowIso);
 assert.equal(success.lastAttemptAt, nowIso);
 assert.equal(success.lastAttemptStatus, 'success');
 assert.equal(success.lastError, null);
@@ -63,6 +69,7 @@ const failure = buildSummarySport(sport, {
   error: { status: 503, message: 'Request failed with status code 503' }
 }, previous, nowIso);
 assert.equal(failure.lastFetched, previous.lastFetched);
+assert.equal(failure.lastFetchStartedAt, null);
 assert.equal(failure.lastAttemptAt, nowIso);
 assert.equal(failure.lastAttemptStatus, 'failed');
 assert.deepEqual(failure.lastError, {
@@ -74,6 +81,7 @@ assert.equal(failure.debug, undefined);
 
 const notDue = buildSummarySport(sport, undefined, previous, nowIso);
 assert.equal(notDue.lastFetched, previous.lastFetched);
+assert.equal(notDue.lastFetchStartedAt, null);
 assert.equal(notDue.lastAttemptAt, previous.lastAttemptAt);
 assert.equal(notDue.lastAttemptStatus, previous.lastAttemptStatus);
 assert.equal(notDue.lastError, null);
@@ -84,7 +92,21 @@ const firstFailure = buildSummarySport(sport, {
 }, undefined, nowIso);
 assert.equal(firstFailure.gameCount, 0);
 assert.equal(firstFailure.lastFetched, null);
+assert.equal(firstFailure.lastFetchStartedAt, null);
 assert.equal(firstFailure.lastAttemptStatus, 'failed');
+
+const laterAttempt = '2026-08-02T16:02:00.000Z';
+const forcedFailure = buildSummarySport(sport, {
+  error: { status: 503, message: 'provider unavailable' }
+}, success, laterAttempt);
+assert.equal(forcedFailure.lastFetched, completedAt);
+assert.equal(forcedFailure.lastFetchStartedAt, nowIso);
+assert.equal(forcedFailure.lastAttemptAt, laterAttempt);
+const skippedAfterFailure = buildSummarySport(sport, undefined, forcedFailure, laterAttempt);
+assert.equal(skippedAfterFailure.lastFetched, completedAt);
+assert.equal(skippedAfterFailure.lastFetchStartedAt, nowIso);
+assert.equal(skippedAfterFailure.lastAttemptAt, laterAttempt);
+assert.equal(skippedAfterFailure.lastAttemptStatus, 'failed');
 
 assert.equal(RUN_EVERY_MIN, 5);
 assert.equal(DEFAULT_REGIONS, 'us');
@@ -136,12 +158,13 @@ assert.notEqual(epl.fileName, worldcup.fileName);
 assert.notEqual(epl.sportKey, worldcup.sportKey);
 const eplSummary = buildSummarySport(epl, {
   sport: 'epl',
-  gameCount: 10
+  gameCount: 10,
+  completedAt
 }, undefined, nowIso);
 assert.equal(eplSummary.fileName, 'epl.json');
 assert.equal(eplSummary.sport, 'epl');
 assert.equal(eplSummary.gameCount, 10);
-assert.equal(eplSummary.lastFetched, nowIso);
+assert.equal(eplSummary.lastFetched, completedAt);
 assert.equal(eplSummary.lastAttemptAt, nowIso);
 assert.equal(eplSummary.lastAttemptStatus, 'success');
 const failedEplSummary = buildSummarySport(epl, {
@@ -176,12 +199,13 @@ assert.throws(
 );
 const laLigaSummary = buildSummarySport(laLiga, {
   sport: 'laliga',
-  gameCount: 10
+  gameCount: 10,
+  completedAt
 }, undefined, nowIso);
 assert.equal(laLigaSummary.fileName, 'laliga.json');
 assert.equal(laLigaSummary.sport, 'laliga');
 assert.equal(laLigaSummary.gameCount, 10);
-assert.equal(laLigaSummary.lastFetched, nowIso);
+assert.equal(laLigaSummary.lastFetched, completedAt);
 assert.notEqual(laLiga.fileName, epl.fileName);
 assert.notEqual(laLiga.sportKey, epl.sportKey);
 const ucl = SPORTS.find(candidate => candidate.sportKey === 'soccer_uefa_champs_league');
@@ -223,7 +247,8 @@ assert.throws(
 );
 const uclSummary = buildSummarySport(ucl, {
   sport: 'ucl',
-  gameCount: 18
+  gameCount: 18,
+  completedAt
 }, undefined, nowIso);
 assert.equal(uclSummary.fileName, 'ucl.json');
 assert.equal(uclSummary.sport, 'ucl');
@@ -394,7 +419,8 @@ assert.throws(
 );
 const ncaabSummary = buildSummarySport(ncaab, {
   sport: 'ncaab',
-  gameCount: 40
+  gameCount: 40,
+  completedAt
 }, undefined, nowIso);
 assert.equal(ncaabSummary.fileName, 'ncaab.json');
 assert.equal(ncaabSummary.sport, 'ncaab');
@@ -851,6 +877,7 @@ assert.equal(
 const nflSummary = buildSummarySport(nfl, {
   sport: 'NFL',
   gameCount: 3,
+  completedAt,
   regularSeasonGameCount: 1,
   preseasonGameCount: 2
 }, undefined, nowIso);
@@ -880,6 +907,240 @@ assert.equal(
   isSportDue(fiveMinuteSport, '2026-08-02T16:02:00.000Z', cadenceNow),
   true
 );
+assert.equal(getLastFetchStartedAt(previous), previous.lastFetched);
+assert.equal(getLastFetchStartedAt(skippedAfterFailure), nowIso);
+assert.equal(getLastFetchStartedAt({ lastFetchStartedAt: 'bad-date', lastFetched: completedAt }), completedAt);
+assert.equal(getLastFetchStartedAt({ lastFetched: 'bad-date' }), null);
+assert.equal(isSportDue(fiveMinuteSport, 'bad-date', cadenceNow), true);
+assert.equal(isSportDue(fiveMinuteSport, getLastFetchStartedAt(firstFailure), cadenceNow), true);
+const cadenceBoundary = new Date('2026-08-02T16:02:30.000Z');
+assert.equal(isSportDue(fiveMinuteSport, getLastFetchStartedAt(forcedFailure), cadenceBoundary), true);
+assert.equal(isSportDue(fiveMinuteSport, completedAt, cadenceBoundary), false);
+assert.equal(isSportDue(fiveMinuteSport, getLastFetchStartedAt(success), new Date(cadenceBoundary.getTime() - 1)), false);
+
+async function testFetchCompletionTimestamps() {
+  const providerUpdatedAt = '2026-08-02T16:00:03Z';
+  const marketUpdatedAt = '2026-08-02T16:00:04Z';
+  const gammaObservedAt = '2026-08-02T16:00:06.789Z';
+  const providerBook = {
+    ...usDraftKings,
+    last_update: providerUpdatedAt,
+    markets: [{ key: 'h2h', last_update: marketUpdatedAt }]
+  };
+  const game = { ...sharedUsGame, bookmakers: [providerBook] };
+  const configs = [epl, { ...nfl, includePreseason: true }, mlb];
+  for (const [index, config] of configs.entries()) {
+    let clock = nowIso;
+    const finishedAt = new Date(Date.parse(completedAt) + 1000 * index).toISOString();
+    const writes = [];
+    const result = await fetchOdds(config, {
+      now: () => new Date(clock),
+      fetchRequest: async (url, params) => {
+        if (url.includes('gamma-api.polymarket.com')) {
+          if (params.offset === 0) {
+            clock = marketUpdatedAt;
+            return { data: [gammaEplEvent, ...Array(99).fill(null)], headers: {} };
+          }
+          assert.equal(params.offset, 100);
+          clock = gammaObservedAt;
+          return { data: [], headers: {} };
+        }
+        clock = marketUpdatedAt;
+        return { data: config === epl ? [game] : [], headers: {} };
+      },
+      writeFile: (_filePath, contents) => {
+        writes.push(JSON.parse(contents));
+        clock = finishedAt;
+      }
+    });
+    assert.equal(result.error, undefined);
+    assert.equal(writes.length, 1);
+    assert.equal(result.completedAt, finishedAt);
+    const summary = buildSummarySport(config, result, undefined, nowIso);
+    assert.equal(summary.lastFetched, finishedAt);
+    assert.equal(summary.lastFetchStartedAt, nowIso);
+    if (config === epl) {
+      const [usBook, gammaBook] = writes[0][0].bookmakers;
+      assert.deepEqual(usBook, providerBook);
+      assert.equal(gammaBook.last_update, gammaObservedAt);
+      assert.ok(gammaBook.markets.length > 0);
+      assert.ok(gammaBook.markets.every(market => market.last_update === gammaObservedAt));
+      assert.ok(Date.parse(gammaObservedAt) < Date.parse(summary.lastFetched));
+    } else {
+      assert.deepEqual(writes[0], []);
+      assert.equal(summary.gameCount, 0);
+    }
+  }
+
+  const failedWrite = await fetchOdds(epl, {
+    now: () => new Date(completedAt),
+    fetchRequest: async () => ({ data: [], headers: {} }),
+    writeFile: () => { throw new Error('synthetic disk failure'); }
+  });
+  assert.equal(failedWrite.error.message, 'synthetic disk failure');
+  assert.equal(failedWrite.completedAt, undefined);
+  const summary = buildSummarySport(epl, failedWrite, eplSummary, laterAttempt);
+  assert.equal(summary.lastFetched, completedAt);
+  assert.equal(summary.lastFetchStartedAt, nowIso);
+}
+
+function testAllQuotaSkippedReceipt() {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'odds-quota-test-'));
+  try {
+    const oddsDirectory = path.join(directory, 'odds');
+    fs.mkdirSync(oddsDirectory);
+    const bytes = JSON.stringify([sharedUsGame]);
+    const receipt = { ...eplSummary, gameCount: 1 };
+    const sourceParent = 'a'.repeat(40);
+    const previousEntry = {
+      generation: 1, kind: 'available', sourceParent,
+      observedAtUtc: completedAt, artifactSha256: artifactDigest(bytes)
+    };
+    const summaryPath = path.join(oddsDirectory, 'summary.json');
+    fs.writeFileSync(path.join(oddsDirectory, 'epl.json'), bytes);
+    fs.writeFileSync(summaryPath, JSON.stringify({
+      lastUpdated: completedAt,
+      status: 'healthy',
+      sports: [receipt],
+      publication: { version: 1, sourceParent, leagues: { 'epl.json': previousEntry } }
+    }));
+    const git = (...args) => execFileSync('git', args, { cwd: directory, encoding: 'utf8' }).trim();
+    git('init', '-q', '--initial-branch=main');
+    git('add', 'odds/');
+    git('-c', 'user.name=Quota fixture', '-c', 'user.email=fixture@example.invalid',
+      '-c', 'commit.gpgSign=false', 'commit', '-qm', 'Quota fixture');
+    const parent = git('rev-parse', 'HEAD');
+
+    const preload = path.join(directory, 'mock-provider.js');
+    fs.writeFileSync(preload, `
+const NativeDate = Date;
+const time = NativeDate.parse(${JSON.stringify(laterAttempt)});
+globalThis.Date = class extends NativeDate {
+  constructor(...args) { super(...(args.length ? args : [time])); }
+  static now() { return time; }
+};
+globalThis.fetch = async url => {
+  require('node:fs').appendFileSync('requests.log', url.pathname + '\\n');
+  if (url.pathname !== '/v4/sports/') throw new Error('Unexpected request');
+  return { ok: true, status: 200, text: async () => '[]', headers: new Map([
+    ['x-requests-remaining', '10'], ['x-requests-used', '90'], ['x-requests-last', '0']
+  ]) };
+};
+`);
+    const result = spawnSync(process.execPath, ['--require', preload, require.resolve('./fetch-odds')], {
+      cwd: directory, encoding: 'utf8', timeout: 10000,
+      env: { ...process.env, GITHUB_ACTIONS: 'true', ODDS_PUBLICATION_PARENT: parent,
+        FORCE_FETCH: 'true', ODDS_API_KEY: 'test-key', ODDS_API_QUOTA_RESERVE_CREDITS: '20' }
+    });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(fs.readFileSync(path.join(directory, 'requests.log'), 'utf8'), '/v4/sports/\n');
+    const summary = JSON.parse(fs.readFileSync(summaryPath, 'utf8'));
+    assert.equal(summary.lastUpdated, laterAttempt);
+    assert.equal(summary.status, 'degraded');
+    assert.deepEqual(summary.quota, { remaining: 10, used: 90, lastRequestCost: 0, reserveCredits: 20 });
+    assert.deepEqual(summary.sports.find(row => row.fileName === 'epl.json'), receipt);
+    assert.equal(summary.publication.sourceParent, parent);
+    assert.deepEqual(summary.publication.leagues['epl.json'], previousEntry);
+    assert.equal(fs.readFileSync(path.join(oddsDirectory, 'epl.json'), 'utf8'), bytes);
+    git('add', 'odds/');
+    const validation = spawnSync(process.execPath,
+      [path.join(__dirname, 'scripts', 'validate-staged-publication.js'), parent],
+      { cwd: directory, encoding: 'utf8' });
+    assert.equal(validation.status, 0, validation.stderr);
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+}
+
+testAllQuotaSkippedReceipt();
+
+function testConcurrentQuotaReceipts() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'odds-quota-order-'));
+  try {
+    const preload = path.join(root, 'mock-provider.js');
+    fs.writeFileSync(preload, `
+const assert = require('node:assert/strict');
+const NativeDate = Date;
+const time = NativeDate.parse(${JSON.stringify(laterAttempt)});
+globalThis.Date = class extends NativeDate {
+  constructor(...args) { super(...(args.length ? args : [time])); }
+  static now() { return time; }
+};
+const scenario = process.env.QUOTA_FIXTURE_SCENARIO;
+let sportsReads = 0;
+let collectionBodies = 0;
+let releaseEpl;
+const eplReady = new Promise(resolve => { releaseEpl = resolve; });
+function response(data, remaining, used, last, beforeBody = async () => {}) {
+  return { ok: true, status: 200, text: async () => {
+    await beforeBody();
+    return JSON.stringify(data);
+  }, headers: new Map([
+    ['x-requests-remaining', String(remaining)], ['x-requests-used', String(used)],
+    ['x-requests-last', String(last)]
+  ]) };
+}
+globalThis.fetch = async url => {
+  if (url.pathname === '/v4/sports/') {
+    if (++sportsReads === 1) return response([], 24, 76, 0);
+    assert.equal(sportsReads, 2);
+    assert.equal(collectionBodies, 2);
+    if (scenario === 'failed-check') throw new Error('Final quota read unavailable');
+    if (scenario === 'reset') return response([], 100, 0, 0);
+    return response([], 19, 81, 0);
+  }
+  if (url.pathname === '/v4/sports/soccer_epl/odds/') {
+    await eplReady;
+    const data = scenario === 'failed-check' ? { invalid: true } : [${JSON.stringify(sharedUsGame)}];
+    return response(data, 20, 80, 2, async () => { collectionBodies++; });
+  }
+  if (url.pathname === '/v4/sports/soccer_spain_la_liga/odds/') {
+    return response([${JSON.stringify({ ...sharedUsGame, id: 'laliga-quota-fixture', sport_key: laLiga.sportKey })}],
+      22, 78, 2, async () => {
+        releaseEpl();
+        await new Promise(resolve => setTimeout(resolve, 10));
+        collectionBodies++;
+      });
+  }
+  if (url.hostname === 'gamma-api.polymarket.com') return response([], 1, 99, 99);
+  throw new Error('Unexpected request: ' + url.pathname);
+};
+`);
+    for (const [scenario, remaining, used] of [['confirmed', 19, 81], ['reset', 100, 0], ['failed-check', 20, 80]]) {
+      const directory = path.join(root, scenario);
+      fs.mkdirSync(path.join(directory, 'odds'), { recursive: true });
+      const summaryPath = path.join(directory, 'odds', 'summary.json');
+      fs.writeFileSync(summaryPath, JSON.stringify({ sports: [] }));
+      const git = (...args) => execFileSync('git', args, { cwd: directory, encoding: 'utf8' }).trim();
+      git('init', '-q', '--initial-branch=main');
+      git('add', 'odds/');
+      git('-c', 'user.name=Quota fixture', '-c', 'user.email=fixture@example.invalid',
+        '-c', 'commit.gpgSign=false', 'commit', '-qm', 'Quota fixture');
+      const parent = git('rev-parse', 'HEAD');
+      const result = spawnSync(process.execPath, ['--require', preload, require.resolve('./fetch-odds')], {
+        cwd: directory, encoding: 'utf8', timeout: 10000,
+        env: { ...process.env, GITHUB_ACTIONS: 'true', ODDS_PUBLICATION_PARENT: parent,
+          FORCE_FETCH: 'true', ODDS_API_KEY: 'test-key', ODDS_API_QUOTA_RESERVE_CREDITS: '20',
+          QUOTA_FIXTURE_SCENARIO: scenario }
+      });
+      assert.equal(result.status, 0, result.stderr);
+      const summary = JSON.parse(fs.readFileSync(summaryPath, 'utf8'));
+      assert.deepEqual(summary.quota, { remaining, used, lastRequestCost: 2, reserveCredits: 20 }, scenario);
+      assert.equal(summary.sports.find(row => row.fileName === 'epl.json').lastAttemptStatus,
+        scenario === 'failed-check' ? 'failed' : 'success');
+      assert.equal(summary.sports.find(row => row.fileName === 'laliga.json').lastAttemptStatus, 'success');
+      git('add', 'odds/');
+      const validation = spawnSync(process.execPath,
+        [path.join(__dirname, 'scripts', 'validate-staged-publication.js'), parent],
+        { cwd: directory, encoding: 'utf8' });
+      assert.equal(validation.status, 0, validation.stderr);
+    }
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+}
+
+testConcurrentQuotaReceipts();
 
 async function testNflPublication() {
   const writes = [];
@@ -1236,6 +1497,30 @@ async function testSeasonFeedFailures() {
       }
     }
   }
+
+  const config = { ...nfl, includePreseason: true };
+  let preseasonSettled = false;
+  const failedFeed = await fetchOdds(config, {
+    fetchRequest: async url => {
+      if (!url.includes(config.preseasonSportKey)) throw new Error('Regular season failed');
+      await new Promise(resolve => setImmediate(resolve));
+      preseasonSettled = true;
+      return { data: [], headers: { 'x-requests-remaining': '20' } };
+    },
+    writeFile: () => { throw new Error('A partially fetched season must not be written'); }
+  });
+  assert.equal(failedFeed.error.message, 'Regular season failed');
+  assert.equal(preseasonSettled, true);
+
+  const reverseFeedOrder = await fetchOdds(config, {
+    fetchRequest: async url => {
+      const preseason = url.includes(config.preseasonSportKey);
+      if (!preseason) await new Promise(resolve => setImmediate(resolve));
+      return { data: [], headers: { 'x-requests-remaining': preseason ? '22' : '19' } };
+    },
+    writeFile: () => {}
+  });
+  assert.equal(reverseFeedOrder.quota.remaining, 19);
 }
 
 async function testNewLeaguePublication() {
@@ -1462,7 +1747,7 @@ async function testNcaabAndUclPublication() {
   );
 }
 
-Promise.all([testNflPublication(), testNativeHttpClient(), testPolymarketFetchAndMerge(), testNewLeaguePublication(), testSeasonFeedFailures(), testPreseasonOnlyCatalog(), testNcaabAndUclPublication()])
+Promise.all([testFetchCompletionTimestamps(), testNflPublication(), testNativeHttpClient(), testPolymarketFetchAndMerge(), testNewLeaguePublication(), testSeasonFeedFailures(), testPreseasonOnlyCatalog(), testNcaabAndUclPublication()])
   .then(() => console.log('odds-fetcher fetch and receipt tests passed'))
   .catch(error => {
     console.error(error);

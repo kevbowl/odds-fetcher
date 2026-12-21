@@ -49,6 +49,7 @@ function buildPublication(previous, { configuredFiles, activeFiles, attempts, di
     const attempt = attempts.get(fileName);
     const digest = digests.get(fileName);
     let kind;
+    let leagueObservedAt = observedAtUtc;
     if (!activeFiles.has(fileName)) {
       if (attempt || digest) throw new Error(`Unexpected write for inactive league ${fileName}`);
       if (current?.kind === 'omitted') continue;
@@ -57,7 +58,11 @@ function buildPublication(previous, { configuredFiles, activeFiles, attempts, di
       if (!Number.isSafeInteger(attempt.gameCount) || attempt.gameCount < 0 || !matches(digest, CONTENT_SHA)) {
         throw new Error(`Successful odds attempt has no verified artifact for ${fileName}`);
       }
+      if (!isTimestamp(attempt.completedAt) || Date.parse(attempt.completedAt) > Date.parse(observedAtUtc)) {
+        throw new Error(`Successful odds attempt has an invalid completion time for ${fileName}`);
+      }
       kind = attempt.gameCount === 0 ? 'empty' : 'available';
+      leagueObservedAt = attempt.completedAt;
     } else {
       if (digest) throw new Error(`Artifact changed without a successful attempt for ${fileName}`);
       continue;
@@ -65,10 +70,12 @@ function buildPublication(previous, { configuredFiles, activeFiles, attempts, di
 
     const generation = (current?.generation || 0) + 1;
     if (!Number.isSafeInteger(generation)) throw new Error(`Odds publication version exhausted for ${fileName}`);
-    leagues[fileName] = { generation, kind, sourceParent, observedAtUtc, artifactSha256: digest ?? null };
+    leagues[fileName] = {
+      generation, kind, sourceParent, observedAtUtc: leagueObservedAt, artifactSha256: digest ?? null
+    };
   }
 
   return { version: VERSION, sourceParent, leagues };
 }
 
-module.exports = { artifactDigest, buildPublication, readPublicationEntries };
+module.exports = { artifactDigest, buildPublication, isTimestamp, readPublicationEntries };

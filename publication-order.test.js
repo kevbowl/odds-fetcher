@@ -8,15 +8,22 @@ const { SPORTS } = require('./fetch-odds');
 
 const parent = 'a'.repeat(40);
 const nextParent = 'b'.repeat(40);
-const firstAt = '2026-11-23T00:00:00.000Z';
-const nextAt = '2026-11-23T00:05:00.000Z';
+const firstAt = '2026-11-23T00:00:03.000Z';
+const firstEplCompletion = '2026-11-23T00:00:01.100Z';
+const firstNcaafCompletion = '2026-11-23T00:00:02.200Z';
+const nextAt = '2026-11-23T00:05:03.000Z';
+const nextEplCompletion = '2026-11-23T00:05:01.100Z';
+const nextNcaafCompletion = '2026-11-23T00:05:02.200Z';
 const epl = 'epl.json';
 const ncaaf = 'ncaaf.json';
 const priceBytes = '[{"id":"fixture","price":-110}]';
 const baseline = {
   configuredFiles: [epl, ncaaf],
   activeFiles: new Set([epl, ncaaf]),
-  attempts: new Map([[epl, { gameCount: 1 }], [ncaaf, { gameCount: 1 }]]),
+  attempts: new Map([
+    [epl, { gameCount: 1, completedAt: firstEplCompletion }],
+    [ncaaf, { gameCount: 1, completedAt: firstNcaafCompletion }]
+  ]),
   digests: new Map([[epl, artifactDigest(priceBytes)], [ncaaf, artifactDigest(priceBytes)]]),
   sourceParent: parent,
   observedAtUtc: firstAt
@@ -27,14 +34,24 @@ assert.equal(initial.leagues[ncaaf].kind, 'available');
 assert.equal(initial.leagues[ncaaf].artifactSha256, artifactDigest(priceBytes));
 assert.notEqual(initial.leagues[ncaaf].artifactSha256, artifactDigest(priceBytes + '\n'));
 assert.equal(initial.leagues[ncaaf].sourceParent, parent);
+assert.equal(initial.leagues[epl].observedAtUtc, firstEplCompletion);
+assert.equal(initial.leagues[ncaaf].observedAtUtc, firstNcaafCompletion);
 
-const next = { ...baseline, sourceParent: nextParent, observedAtUtc: nextAt };
+const next = {
+  ...baseline, sourceParent: nextParent, observedAtUtc: nextAt,
+  attempts: new Map([
+    [epl, { gameCount: 1, completedAt: nextEplCompletion }],
+    [ncaaf, { gameCount: 1, completedAt: nextNcaafCompletion }]
+  ])
+};
 const empty = buildPublication(initial, {
-  ...next, attempts: new Map([[ncaaf, { gameCount: 0 }]]), digests: new Map([[ncaaf, artifactDigest('[]')]])
+  ...next, attempts: new Map([[ncaaf, { gameCount: 0, completedAt: nextNcaafCompletion }]]),
+  digests: new Map([[ncaaf, artifactDigest('[]')]])
 });
 assert.equal(empty.leagues[ncaaf].generation, 2);
 assert.equal(empty.leagues[ncaaf].kind, 'empty');
 assert.equal(empty.leagues[ncaaf].artifactSha256, artifactDigest('[]'));
+assert.equal(empty.leagues[ncaaf].observedAtUtc, nextNcaafCompletion);
 assert.deepEqual(empty.leagues[epl], initial.leagues[epl]);
 const failed = buildPublication(empty, {
   ...next, attempts: new Map([[ncaaf, { error: { status: 429 } }]]), digests: new Map()
@@ -46,6 +63,7 @@ const omitted = buildPublication(empty, {
 assert.equal(omitted.leagues[ncaaf].generation, 3);
 assert.equal(omitted.leagues[ncaaf].kind, 'omitted');
 assert.equal(omitted.leagues[ncaaf].artifactSha256, null);
+assert.equal(omitted.leagues[ncaaf].observedAtUtc, nextAt);
 const stillOmitted = buildPublication(omitted, {
   ...next, activeFiles: new Set([epl]), attempts: new Map(), digests: new Map()
 });
@@ -55,6 +73,12 @@ assert.equal(resumed.leagues[ncaaf].kind, 'available');
 assert.equal(resumed.leagues[ncaaf].generation, 4);
 assert.throws(() => buildPublication(initial, { ...next, digests: new Map() }), /no verified artifact/);
 assert.throws(() => buildPublication(initial, { ...next, attempts: new Map() }), /without a successful attempt/);
+for (const completedAt of [undefined, 'not a timestamp', '2026-11-23T00:05:04.000Z']) {
+  assert.throws(() => buildPublication(initial, {
+    ...next, attempts: new Map([[epl, { gameCount: 1, completedAt }]]),
+    digests: new Map([[epl, artifactDigest(priceBytes)]])
+  }), /invalid completion time/);
+}
 assert.throws(() => readPublicationEntries({ ...initial, sourceParent: [parent] }), /Invalid odds publication manifest/);
 assert.throws(() => readPublicationEntries({ ...initial, version: 2 }), /Invalid odds publication manifest/);
 assert.throws(() => readPublicationEntries({
@@ -80,13 +104,17 @@ function publish(repo, expectedParent) {
 }
 function successfulReceipts(publication) {
   return Object.entries(publication.leagues).filter(([, entry]) => entry.kind !== 'omitted')
-    .map(([fileName, entry]) => ({
-      fileName, gameCount: entry.kind === 'empty' ? 0 : 1, lastFetched: entry.observedAtUtc,
-      lastAttemptAt: entry.observedAtUtc, lastAttemptStatus: 'success'
-    }));
+    .map(([fileName, entry]) => {
+      const startedAt = new Date(Date.parse(entry.observedAtUtc) - 1000).toISOString();
+      return {
+        fileName, gameCount: entry.kind === 'empty' ? 0 : 1, lastFetched: entry.observedAtUtc,
+        lastFetchStartedAt: startedAt, lastAttemptAt: startedAt, lastAttemptStatus: 'success'
+      };
+    });
 }
-function writeSummary(repo, publication, sports = successfulReceipts(publication)) {
-  fs.writeFileSync(path.join(repo, 'odds', 'summary.json'), JSON.stringify({ sports, publication }));
+function writeSummary(repo, publication, sports = successfulReceipts(publication),
+  lastUpdated = Object.values(publication.leagues).map(entry => entry.observedAtUtc).sort().at(-1) || firstAt) {
+  fs.writeFileSync(path.join(repo, 'odds', 'summary.json'), JSON.stringify({ lastUpdated, sports, publication }));
 }
 function writeArtifact(repo, file, value) {
   fs.writeFileSync(path.join(repo, 'odds', file), value);
@@ -95,7 +123,8 @@ function stageNcaafObservation(repo, observationParent, bytes) {
   const previous = JSON.parse(git(repo, 'show', `${observationParent}:odds/summary.json`)).publication;
   const gameCount = JSON.parse(bytes).length;
   const publication = buildPublication(previous, {
-    ...next, sourceParent: observationParent, attempts: new Map([[ncaaf, { gameCount }]]),
+    ...next, sourceParent: observationParent,
+    attempts: new Map([[ncaaf, { gameCount, completedAt: nextNcaafCompletion }]]),
     digests: new Map([[ncaaf, artifactDigest(bytes)]])
   });
   const receipts = successfulReceipts(publication);
@@ -376,6 +405,24 @@ try {
   const missingSportReceipts = publish(winner, capturedParent);
   assert.notEqual(missingSportReceipts.status, 0);
   assert.match(missingSportReceipts.stderr, /do not match the successful sports receipt/);
+  for (const invalidTiming of [
+    { lastFetched: firstAt },
+    { lastFetchStartedAt: undefined },
+    { lastFetchStartedAt: 'bad timestamp', lastAttemptAt: 'bad timestamp' },
+    { lastAttemptAt: firstAt },
+    { lastFetchStartedAt: firstAt, lastAttemptAt: firstAt }
+  ]) {
+    const receipts = successfulReceipts(initialAccepted);
+    Object.assign(receipts[0], invalidTiming);
+    writeSummary(winner, initialAccepted, receipts);
+    const rejectedTiming = publish(winner, capturedParent);
+    assert.notEqual(rejectedTiming.status, 0);
+    assert.match(rejectedTiming.stderr, /do not match the successful sports receipt/);
+  }
+  writeSummary(winner, initialAccepted, successfulReceipts(initialAccepted), firstEplCompletion);
+  const prematureSummary = publish(winner, capturedParent);
+  assert.notEqual(prematureSummary.status, 0);
+  assert.match(prematureSummary.stderr, /observation is later than the summary update/);
   writeSummary(winner, initialAccepted);
 
   const approved = publish(winner, capturedParent);
@@ -395,7 +442,8 @@ try {
   assert.match(mismatched.stderr, /does not bind the exact producer parent/);
 
   const advanced = buildPublication(initialAccepted, {
-    ...next, sourceParent: approvedHead, attempts: new Map([[ncaaf, { gameCount: 0 }]]),
+    ...next, sourceParent: approvedHead,
+    attempts: new Map([[ncaaf, { gameCount: 0, completedAt: nextNcaafCompletion }]]),
     digests: new Map([[ncaaf, artifactDigest('[]')]])
   });
   writeSummary(winner, advanced);
@@ -404,6 +452,24 @@ try {
   assert.notEqual(byteMismatch.status, 0);
   assert.match(byteMismatch.stderr, /Staged odds bytes do not match the summary/);
   writeArtifact(winner, ncaaf, '[]');
+
+  for (const invalidRetainedReceipt of [
+    { lastFetched: nextAt },
+    { gameCount: 2 },
+    { lastFetchStartedAt: nextAt }
+  ]) {
+    const receipts = successfulReceipts(advanced);
+    Object.assign(receipts.find(receipt => receipt.fileName === epl), invalidRetainedReceipt);
+    writeSummary(winner, advanced, receipts);
+    const rejectedReceipt = publish(winner, approvedHead);
+    assert.notEqual(rejectedReceipt.status, 0);
+    assert.match(rejectedReceipt.stderr, /do not match the successful sports receipt|changed its successful run start/);
+  }
+  const receiptsWithFailure = successfulReceipts(advanced);
+  Object.assign(receiptsWithFailure.find(receipt => receipt.fileName === epl), {
+    lastAttemptAt: nextAt, lastAttemptStatus: 'failed'
+  });
+  writeSummary(winner, advanced, receiptsWithFailure, nextAt);
 
   const later = path.join(root, 'later');
   git(root, 'clone', remote, later);

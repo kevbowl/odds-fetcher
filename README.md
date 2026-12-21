@@ -18,7 +18,7 @@ curl -s https://raw.githubusercontent.com/kevbowl/odds-fetcher/main/odds/nfl.jso
 curl -s https://raw.githubusercontent.com/kevbowl/odds-fetcher/main/odds/summary.json
 ```
 
-Each league file is an [Odds API v4](https://the-odds-api.com/liveapi/guides/v4/) event array. Timestamps are ISO 8601 UTC. A successful per-league fetch is attempted every five minutes in season; treat `lastFetched` in `odds/summary.json` as the source of truth, not the Git commit time. Files are rewritten only when contents change.
+Each league file is an [Odds API v4](https://the-odds-api.com/liveapi/guides/v4/) event array. Timestamps are ISO 8601 UTC. In-season fetches target a five-minute cadence. Use the league's `lastFetched` in `odds/summary.json` to assess collection freshness and its individual `last_update` fields to assess quote age. Git records changes to tracked file contents.
 
 ## Example payloads
 
@@ -66,11 +66,12 @@ Live files include every US-region sportsbook. The excerpts below keep one US bo
     {
       "key": "polymarket",
       "title": "Polymarket",
-      "last_update": "2026-09-19T09:55:24Z",
+      "last_update": "2026-09-19T09:55:24.125Z",
       "sid": "827181",
       "markets": [
         {
           "key": "h2h",
+          "last_update": "2026-09-19T09:55:24.125Z",
           "outcomes": [
             {"name": "Minnesota Vikings", "price": 199, "sid": "14179870506260397153360889305482131481742900211448738393022157488041699646758"},
             {"name": "Chicago Bears", "price": -199, "sid": "87419678683693163900726344026250582268274683976262936197752440741634418461512"}
@@ -78,6 +79,7 @@ Live files include every US-region sportsbook. The excerpts below keep one US bo
         },
         {
           "key": "spreads",
+          "last_update": "2026-09-19T09:55:24.125Z",
           "outcomes": [
             {"name": "Chicago Bears", "price": 102, "sid": "5336290554606110173497389487867652338741637743197066362266388025938735836464", "point": -4.5},
             {"name": "Minnesota Vikings", "price": -102, "sid": "64681445124749753063425190177509719812527301014672174782673511576640338135021", "point": 4.5}
@@ -85,6 +87,7 @@ Live files include every US-region sportsbook. The excerpts below keep one US bo
         },
         {
           "key": "totals",
+          "last_update": "2026-09-19T09:55:24.125Z",
           "outcomes": [
             {"name": "Over", "price": -106, "sid": "76363249597109605412887381146535562542163672373714852310023988938354295936970", "point": 47.5},
             {"name": "Under", "price": 106, "sid": "42795583281594762287054165249968120202790415790036742373415970962917593606241", "point": 47.5}
@@ -125,11 +128,12 @@ Live files include every US-region sportsbook. The excerpts below keep one US bo
     {
       "key": "polymarket",
       "title": "Polymarket",
-      "last_update": "2026-09-19T09:55:24Z",
+      "last_update": "2026-09-19T09:55:24.125Z",
       "sid": "973629",
       "markets": [
         {
           "key": "h2h",
+          "last_update": "2026-09-19T09:55:24.125Z",
           "outcomes": [
             {"name": "Tottenham Hotspur", "price": -102, "sid": "110224733210041131679014459885672088479785652252594597634309518568227972935874"},
             {"name": "Draw", "price": 277, "sid": "112472234277593329441809935457825874883960516422397922796962048352846886451118"},
@@ -174,8 +178,8 @@ Men's Champions League (`odds/ucl.json`) uses that same three-way `h2h` plus tot
                     |                             |
                     v                             v
            +------------------+          +------------------+
-           | Odds API /odds   |          | Leave last       |
-           | regions=us paid  |          | snapshot         |
+           | Odds API /odds   |          | Keep odds files  |
+           | regions=us paid  |          | Mark quota skip  |
            +--------+---------+          +--------+---------+
                     |                             |
                     v                             |
@@ -205,7 +209,7 @@ Men's Champions League (`odds/ucl.json`) uses that same three-way `h2h` plus tot
                           +------------------+
 ```
 
-The Odds API US response is the skeleton: event ids, teams, kickoff, and sportsbook books. Gamma is read afterward and merged onto those games. A skipped or unchanged run leaves the last committed files in place.
+The Odds API US response is the skeleton: event ids, teams, kickoff, and sportsbook books. Gamma is read afterward and merged onto those games. A skipped or unchanged league retains its previous odds file. The summary records quota skips and season coverage changes independently.
 
 ## Coverage
 
@@ -280,7 +284,7 @@ On a miss, an ambiguous match, or a Gamma failure, the US books still publish an
 
 ## Scheduling and quota
 
-A league is fetched on a dispatch only when it is in season, at least five minutes have passed since its successful `lastFetched`, and the estimated Odds API cost fits above the reserve. `FORCE_FETCH=true` skips the elapsed-time check. It does not skip season or quota checks.
+A league is fetched on a dispatch only when it is in season, is due based on `lastFetchStartedAt` (the start of its last successful collection run), and the estimated Odds API cost fits above the reserve. The five-minute cadence allows 2.5 minutes of slack for dispatch jitter. `FORCE_FETCH=true` bypasses the elapsed-time check. Season and quota checks still apply.
 
 ### Credits
 
@@ -305,15 +309,19 @@ Previous seven-league example, September after NFL preseason: EPL 2 + NFL 3 + NC
 
 For the expanded September/October set, a clean run is 23 credits; reserving both baseball fallbacks requires 29 spendable credits (remaining ≥ 49 with the default reserve). When NBA regular season and preseason are both provider-listed, the second feed raises these to 26 typical and 32 reserved (remaining ≥ 52). At a five-minute cadence, 23 credits/run is 6,624/day or 198,720 per 30 days. These estimates follow [The Odds API’s market × region cost model](https://the-odds-api.com/liveapi/guides/v4/#usage-quota-costs-1); empty responses, batching, fallbacks, and retry outcomes can change actual charged usage. Quota checks and the provider account remain the authority for paid collection.
 
+After collection requests settle, a single free `/sports` check refreshes the summary's `quota.remaining` and `quota.used`. If that check is unavailable, the summary uses the latest observed Odds API quota headers, including responses from failed collection attempts. `lastRequestCost` retains the last reported cost before the closing check. Runs skipped entirely for quota use the initial `/sports` reading.
+
 ## Data model
 
 League files are compact core-odds arrays in the Odds API v4 shape. The shared publication serializer allowlists event identity, teams, start time, book/market identity, quote timestamps, selection, price, point and source token ids. Unknown provider fields and nested dumps are discarded; supported scalar fields are bounded to 2 KiB UTF-8, each published file to 8 MiB, and event/book/market/outcome collections to 4,096/128/32/128 entries. A bound violation fails that league publication and keeps its last good file. No historical or raw response archive is added. US books keep the core shape. When Gamma matches, `"key": "polymarket"` is one more bookmaker on the same game (see [Example payloads](#example-payloads)). Outcome names on that book use the Odds API home/away labels (and soccer `Draw`). Outcome `sid` is the Polymarket CLOB token; book `sid` is the Gamma event id.
 
-`odds/summary.json` is the freshness record:
+For US sportsbooks, `last_update` preserves the timestamps supplied by the provider. Use the market's `last_update` when present, with the bookmaker's `last_update` as a fallback. Quotes in the same league snapshot may have different update times. Polymarket timestamps are assigned locally by the fetcher. New snapshots use a single observation timestamp for Polymarket books and markets after collecting the league's Gamma pages. Older snapshots used local merge times. Prices may have changed before these observations.
+
+`odds/summary.json` is the freshness record. The example shows its per-league receipts.
 
 ```json
 {
-  "lastUpdated": "2026-09-19T09:35:21.767Z",
+  "lastUpdated": "2026-09-19T09:55:26.450Z",
   "quota": {
     "remaining": 1234,
     "used": 567,
@@ -328,8 +336,9 @@ League files are compact core-odds arrays in the Odds API v4 shape. The shared p
       "regularSeasonGameCount": 29,
       "preseasonGameCount": 0,
       "fileName": "nfl.json",
-      "lastFetched": "2026-09-19T09:35:21.767Z",
-      "lastAttemptAt": "2026-09-19T09:35:21.767Z",
+      "lastFetched": "2026-09-19T09:55:25.820Z",
+      "lastFetchStartedAt": "2026-09-19T09:55:21.767Z",
+      "lastAttemptAt": "2026-09-19T09:55:21.767Z",
       "lastAttemptStatus": "success",
       "lastError": null
     }
@@ -337,17 +346,30 @@ League files are compact core-odds arrays in the Odds API v4 shape. The shared p
 }
 ```
 
-`status` is `degraded` when a selected league attempt fails or a due league is skipped by the quota reserve. A failed attempt keeps the last successful `lastFetched` and game count.
+- `lastFetched` records completion of the league's successful collection and local file write, including a US-only snapshot when Gamma fails.
+- `lastFetchStartedAt` records the successful run's start for cadence gating. `lastAttemptAt` records the most recent attempted run's start, including failures.
+- `lastUpdated` records when the combined summary was prepared after collection. It can advance without a successful league fetch.
+
+Older summaries used the run's start for `lastFetched` and `lastUpdated`. A league with a missing or null `lastFetchStartedAt` may still carry a legacy run-start `lastFetched`, which the scheduler uses until that league next fetches successfully.
+
+`status` is `degraded` when a selected league attempt fails or a due league is skipped by the quota reserve, including when every due league is skipped. A failed or skipped attempt preserves the last successful timestamps and game count.
+
+The `publication.leagues` manifest records the generation, exact source Git parent, and artifact SHA-256 for each available or empty league snapshot. The `kind` is `available` for a successful nonempty snapshot, `empty` for a successful zero-game snapshot, or `omitted` when a league is outside active coverage. An omitted league may retain an old file and stays omitted until its next successful collection. For new available and empty generations, `observedAtUtc` equals the league's `lastFetched`. A new omission uses the summary preparation time. Older publication entries used run-start observations, and retained generations preserve their original values.
 
 ## Snapshots
 
-Git stores each changed league file. Do not assume a commit every five minutes:
+Git stores changed league files and their summary receipts. A league's receipt can advance even when its file contents are unchanged.
 
 ```bash
-git log --oneline -- odds/nfl.json
+git log --oneline -- odds/nfl.json odds/summary.json
 git show <commit>:odds/nfl.json
+git show <commit>:odds/summary.json
 git diff <older-commit> <newer-commit> -- odds/nfl.json
 ```
+
+Read `summary.json` and the league file from the same commit. For analysis as of a cutoff, use the most recent snapshot actually available by that time, taking league coverage from the manifest where present. Check each quote's market or bookmaker timestamp against the cutoff and exclude later quotes. A missing or invalid timestamp leaves quote age unknown. Where strict point-in-time availability is required, record when each snapshot was obtained because local collection and Git commit times can precede GitHub publication. Prices can also change between snapshots.
+
+Source-event corrections are recorded in [the retractions ledger](retractions/source-event-retractions.json), including withdrawals tied to specific historical commits and artifact hashes. For as-of replay, use corrections available by the cutoff. Later corrections can be applied in retrospective analysis.
 
 ## Configuration
 
@@ -372,7 +394,7 @@ ODDS_API_KEY=your_key FORCE_FETCH=true npm start
 
 ### GitHub Actions
 
-Store `ODDS_API_KEY` under **Settings → Secrets and variables → Actions**. [`.github/workflows/fetch-odds-cron.yml`](.github/workflows/fetch-odds-cron.yml) checks out `main`, runs tests, fetches, and commits `odds/` when files change. It uses only Node.js built-ins.
+Store `ODDS_API_KEY` under **Settings → Secrets and variables → Actions**. [`.github/workflows/fetch-odds-cron.yml`](.github/workflows/fetch-odds-cron.yml) checks out `main`, runs tests, fetches, and validates staged odds against the manifest and exact checkout parent. It publishes only while that parent is still the tip of `main`. The collector uses only Node.js built-ins.
 
 Manual runs: **Actions → Fetch Odds Cron → Run workflow**. They follow the same gating as external dispatches. There is no GitHub `schedule` trigger.
 
@@ -414,7 +436,7 @@ Use a fine-grained token with `actions:write` on this repository. Store it only 
 - **NFL:** `regularSeasonGameCount` and `preseasonGameCount`; `gameCount` is the de-duplicated total
 - **Baseball:** window, event count, fallback, and warning fields on the MLB/KBO summary entries
 - **Quota:** summary quota object and The Odds API dashboard
-- **Empty file:** recent `lastFetched` with `gameCount: 0` means the provider returned no games; a missing or old `lastFetched` means inactive, not due, quota-skipped, or failed
+- **Empty or omitted:** `publication.leagues[<file>].kind` identifies a successful empty snapshot (`empty`) or coverage withdrawn for a league (`omitted`). For successful collections, `lastFetched` and `gameCount` indicate the snapshot's age and game count.
 
 ## License
 

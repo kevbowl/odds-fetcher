@@ -5,6 +5,7 @@ const { execFileSync } = require('node:child_process');
 const { artifactDigest, buildPublication, readPublicationEntries } = require('./publication-order');
 
 const ODDS_API_KEY = process.env.ODDS_API_KEY;
+const ODDS_API_SPORTS_URL = 'https://api.the-odds-api.com/v4/sports/';
 const ODDS_DIR = 'odds';
 const DEFAULT_REGIONS = 'us';
 const POLYMARKET_BOOKMAKER_KEY = 'polymarket';
@@ -767,7 +768,7 @@ function pickBalancedMarket(markets, type) {
   return candidates[0].market;
 }
 
-function buildGammaH2hMarket(event, pairing, game) {
+function buildGammaH2hMarket(event, pairing, game, observedAt) {
   const markets = Array.isArray(event?.markets) ? event.markets : [];
   const moneylines = markets.filter(market => (
     market?.sportsMarketType === 'moneyline' && market?.closed !== true
@@ -798,17 +799,17 @@ function buildGammaH2hMarket(event, pairing, game) {
       unique.push(outcome);
     });
     if (unique.length < 2) return null;
-    return { key: 'h2h', last_update: isoTimestamp(), outcomes: unique };
+    return { key: 'h2h', last_update: observedAt, outcomes: unique };
   }
 
   const twoWay = twoWayMarkets[0];
   if (!twoWay) return null;
   const outcomes = twoWayOutcomes(twoWay, pairing, game);
   if (!outcomes || outcomes.length < 2) return null;
-  return { key: 'h2h', last_update: isoTimestamp(), outcomes };
+  return { key: 'h2h', last_update: observedAt, outcomes };
 }
 
-function buildGammaSideMarket(event, pairing, game, type) {
+function buildGammaSideMarket(event, pairing, game, type, observedAt) {
   const market = pickBalancedMarket(event?.markets, type);
   if (!market) return null;
   const outcomes = type === 'totals'
@@ -823,12 +824,12 @@ function buildGammaSideMarket(event, pairing, game, type) {
     }
     return {
       key: type,
-      last_update: isoTimestamp(),
+      last_update: observedAt,
       outcomes: outcomes.map(outcome => ({ ...outcome, point: line }))
     };
   }
   if (!outcomes.every(outcome => Number.isFinite(outcome.point))) return null;
-  return { key: type, last_update: isoTimestamp(), outcomes };
+  return { key: type, last_update: observedAt, outcomes };
 }
 
 // Soccer totals and some alternate lines live on "<slug>-more-markets".
@@ -849,28 +850,28 @@ function withSupplementalGammaMarkets(event, events, markets) {
   return { ...event, markets: [...(event.markets || []), ...extras] };
 }
 
-function gammaEventToPolymarketBook(event, game, markets) {
+function gammaEventToPolymarketBook(event, game, markets, observedAt) {
   const pairing = pairGammaTeams(game, event?.teams);
   if (!pairing) return null;
   const wanted = requestedMarketSet(markets);
   const bookMarkets = [];
   if (wanted.has('h2h')) {
-    const h2h = buildGammaH2hMarket(event, pairing, game);
+    const h2h = buildGammaH2hMarket(event, pairing, game, observedAt);
     if (h2h) bookMarkets.push(h2h);
   }
   if (wanted.has('spreads')) {
-    const spreads = buildGammaSideMarket(event, pairing, game, 'spreads');
+    const spreads = buildGammaSideMarket(event, pairing, game, 'spreads', observedAt);
     if (spreads) bookMarkets.push(spreads);
   }
   if (wanted.has('totals')) {
-    const totals = buildGammaSideMarket(event, pairing, game, 'totals');
+    const totals = buildGammaSideMarket(event, pairing, game, 'totals', observedAt);
     if (totals) bookMarkets.push(totals);
   }
   if (bookMarkets.length === 0) return null;
   const book = {
     key: POLYMARKET_BOOKMAKER_KEY,
     title: 'Polymarket',
-    last_update: isoTimestamp(),
+    last_update: observedAt,
     markets: bookMarkets
   };
   if (event?.id != null) book.sid = String(event.id);
@@ -896,7 +897,7 @@ function findMatchingGammaEvent(game, events) {
   return matches[0].event;
 }
 
-function mergeGammaPolymarketBookmakers(usGames, gammaEvents, markets) {
+function mergeGammaPolymarketBookmakers(usGames, gammaEvents, markets, observedAt = new Date().toISOString()) {
   const primaryEvents = (Array.isArray(gammaEvents) ? gammaEvents : [])
     .filter(isPrimaryGammaGameEvent);
   const synthetic = (Array.isArray(usGames) ? usGames : [])
@@ -907,7 +908,8 @@ function mergeGammaPolymarketBookmakers(usGames, gammaEvents, markets) {
         const book = gammaEventToPolymarketBook(
           withSupplementalGammaMarkets(event, gammaEvents, markets),
           game,
-          markets
+          markets,
+          observedAt
         );
         if (!book) return null;
         return { id: game.id, bookmakers: [book] };
@@ -962,14 +964,16 @@ async function fetchGammaEvents(sportKey, request, commenceRange = {}) {
   return events;
 }
 
-async function attachGammaPolymarket(sport, sportKey, usGames, markets, request) {
+async function attachGammaPolymarket(sport, sportKey, usGames, markets, request, now) {
   const games = Array.isArray(usGames) ? usGames : [];
   if (games.length === 0 || !GAMMA_SERIES_BY_SPORT_KEY[sportKey]) {
     return { games, polymarketGameCount: 0 };
   }
   try {
     const gammaEvents = await fetchGammaEvents(sportKey, request, getCommenceTimeRange(games));
-    const merged = mergeGammaPolymarketBookmakers(games, gammaEvents, markets);
+    // The Gamma prices have been collected by this time. Use one conservative
+    // local observation timestamp for every synthetic book and market.
+    const merged = mergeGammaPolymarketBookmakers(games, gammaEvents, markets, now().toISOString());
     const polymarketGameCount = merged.filter(
       game => findBookmaker(game.bookmakers, POLYMARKET_BOOKMAKER_KEY)
     ).length;
@@ -1096,6 +1100,7 @@ function loadPreviousSummary() {
 function lastFetchedFromSummary(previous) {
   const map = Object.fromEntries(previous.sports.filter(s => s.fileName).map(s => [s.fileName, {
     lastFetched: s.lastFetched || null,
+    lastFetchStartedAt: s.lastFetchStartedAt || null,
     gameCount: s.gameCount,
     lastAttemptAt: s.lastAttemptAt || null,
     lastAttemptStatus: s.lastAttemptStatus || null,
@@ -1116,13 +1121,21 @@ function lastFetchedFromSummary(previous) {
   return map;
 }
 
-// Due based on elapsed time since last fetch (not wall-clock slots), so it's
-// robust to GitHub cron jitter and skipped runs. Half-step slack avoids
-// drifting a full cron step late.
-function isSportDue(sport, lastFetchedIso, now = new Date()) {
-  if (!lastFetchedIso) return true; // never fetched -> fetch now
+function getLastFetchStartedAt(sportState) {
+  // Old receipts used the run's start time as lastFetched. Continue using
+  // it for scheduling until this league has a successful new-format fetch.
+  return [sportState?.lastFetchStartedAt, sportState?.lastFetched].find(
+    timestamp => typeof timestamp === 'string' && parseTimestampMs(timestamp) != null
+  ) ?? null;
+}
+
+// Measure cadence from the run start of the last successful fetch. Half-step
+// slack accommodates dispatch jitter without letting fetch duration delay runs.
+function isSportDue(sport, lastFetchStartedAt, now = new Date()) {
+  const startedAtMs = parseTimestampMs(lastFetchStartedAt);
+  if (startedAtMs == null) return true;
   const every = sport.fetchEveryMinutes || RUN_EVERY_MIN;
-  const elapsedMin = (now.getTime() - new Date(lastFetchedIso).getTime()) / 60000;
+  const elapsedMin = (now.getTime() - startedAtMs) / 60000;
   return elapsedMin >= every - RUN_EVERY_MIN / 2;
 }
 
@@ -1155,6 +1168,8 @@ async function fetchJson(url, params, options = {}) {
       },
       signal: controller.signal
     });
+    const headers = Object.fromEntries(response.headers.entries());
+    options.onHeaders?.(headers);
     const rawBody = await response.text();
     let data = null;
     if (rawBody) {
@@ -1164,8 +1179,6 @@ async function fetchJson(url, params, options = {}) {
         data = rawBody;
       }
     }
-    const headers = Object.fromEntries(response.headers.entries());
-
     if (!response.ok) {
       const error = new Error(`Request failed with status code ${response.status}`);
       error.response = { status: response.status, data, headers };
@@ -1186,11 +1199,11 @@ async function fetchJson(url, params, options = {}) {
 }
 
 // Retry logic for API calls
-async function fetchWithRetry(url, params, maxRetries = 3, delay = 1000) {
+async function fetchWithRetry(url, params, maxRetries = 3, delay = 1000, options = {}) {
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     try {
       console.log(`API attempt ${attempt}/${maxRetries}...`);
-      return await fetchJson(url, params);
+      return await fetchJson(url, params, options);
     } catch (error) {
       console.error(`Attempt ${attempt} failed:`, error.message);
       
@@ -1209,9 +1222,9 @@ async function fetchWithRetry(url, params, maxRetries = 3, delay = 1000) {
   }
 }
 
-async function fetchProviderStatus() {
+async function fetchProviderStatus(request = fetchWithRetry) {
   try {
-    const response = await fetchWithRetry('https://api.the-odds-api.com/v4/sports/', {
+    const response = await request(ODDS_API_SPORTS_URL, {
       apiKey: ODDS_API_KEY
     }, 2);
     const quota = parseQuotaHeaders(response.headers);
@@ -1226,6 +1239,24 @@ async function fetchProviderStatus() {
     console.warn(`Quota check failed (${error.message}); proceeding with cadence guards only.`);
     return { quota: null, availableSportKeys: null };
   }
+}
+
+async function refreshQuotaAfterCollection(lastObservedQuota) {
+  // A serial, no-credit /sports read gives account totals after concurrent
+  // requests have settled, even if their response headers arrived out of order.
+  try {
+    const response = await fetchJson(ODDS_API_SPORTS_URL, { apiKey: ODDS_API_KEY }, {
+      timeoutMs: Math.min(ODDS_API_TIMEOUT_MS, 3000)
+    });
+    const quota = parseQuotaHeaders(response.headers);
+    if (quota && (quota.remaining !== null || quota.used !== null)) {
+      return { ...quota, last: lastObservedQuota?.last ?? null };
+    }
+    console.warn('Post-collection quota check returned no account totals; using observed collection headers.');
+  } catch (error) {
+    console.warn(`Post-collection quota check failed (${error.message}); using observed collection headers.`);
+  }
+  return lastObservedQuota;
 }
 
 function selectSportsWithinQuota(sports, quota) {
@@ -1253,6 +1284,7 @@ function selectSportsWithinQuota(sports, quota) {
 async function fetchBaseballOddsByEventWindow(config, windowConfig, dependencies = {}) {
   const request = dependencies.fetchRequest || fetchWithRetry;
   const writeFile = dependencies.writeFile || writeFileAtomically;
+  const now = dependencies.now || (() => new Date());
   const {
     sport,
     sportKey,
@@ -1333,7 +1365,8 @@ async function fetchBaseballOddsByEventWindow(config, windowConfig, dependencies
     sportKey,
     oddsData,
     markets,
-    request
+    request,
+    now
   );
   oddsData = gammaMerge.games;
   const polymarketGameCount = gammaMerge.polymarketGameCount;
@@ -1344,6 +1377,7 @@ async function fetchBaseballOddsByEventWindow(config, windowConfig, dependencies
 
   const filePath = path.join(ODDS_DIR, `${fileName}.json`);
   writeFile(filePath, serializeCoreOdds(oddsData));
+  const completedAt = now().toISOString();
 
   console.log(`Fetched odds for ${oddsData.length} ${sport} events`);
   console.log(`${sport} odds saved to ${filePath}`);
@@ -1351,6 +1385,7 @@ async function fetchBaseballOddsByEventWindow(config, windowConfig, dependencies
   const usPaidRequests = batches.length + (directFallbackUsed ? 1 : 0);
   return {
     sport,
+    completedAt,
     gameCount: oddsData.length,
     estimatedCredits: countCsvValues(markets) * countCsvValues(regions) * usPaidRequests,
     quota: latestQuota,
@@ -1376,6 +1411,7 @@ async function fetchBaseballOddsByEventWindow(config, windowConfig, dependencies
 async function fetchSeasonOdds(config, dependencies = {}) {
   const request = dependencies.fetchRequest || fetchWithRetry;
   const writeFile = dependencies.writeFile || writeFileAtomically;
+  const now = dependencies.now || (() => new Date());
   const {
     sport,
     sportKey,
@@ -1389,40 +1425,48 @@ async function fetchSeasonOdds(config, dependencies = {}) {
   const requestParams = buildUsOddsParams({ markets, regions });
   const regularUrl = `https://api.the-odds-api.com/v4/sports/${sportKey}/odds/`;
   const preseasonUrl = `https://api.the-odds-api.com/v4/sports/${preseasonSportKey}/odds/`;
+  let latestQuota = null;
+  const fetchSeasonFeed = async url => {
+    const response = await request(url, requestParams);
+    latestQuota = parseQuotaHeaders(response?.headers) || latestQuota;
+    return response;
+  };
 
   console.log(`Fetching ${sport} ${includeRegularSeason ? 'regular-season' : 'preseason-only'} odds...`);
   const regularPromise = includeRegularSeason
-    ? request(regularUrl, requestParams)
+    ? fetchSeasonFeed(regularUrl)
     : Promise.resolve(null);
   const preseasonPromise = includePreseason
-    ? request(preseasonUrl, requestParams)
+    ? fetchSeasonFeed(preseasonUrl)
     : Promise.resolve(null);
 
-  // Wait for both required feeds before publishing. Promise.all rejects if
-  // either request fails, leaving the last known-good league file untouched.
-  const [regularResponse, preseasonResponse] = await Promise.all([
+  // Wait for both required feeds to settle, even if one fails. Both can
+  // consume quota, and the league file is written only if both succeed.
+  const feedResults = await Promise.allSettled([
     regularPromise,
     preseasonPromise
   ]);
+  const failedFeed = feedResults.find(result => result.status === 'rejected');
+  if (failedFeed) throw failedFeed.reason;
+  const [regularResponse, preseasonResponse] = feedResults.map(result => result.value);
   if (includeRegularSeason) assertExpectedSportKey(regularResponse?.data, sportKey);
   if (includePreseason) assertExpectedSportKey(preseasonResponse?.data, preseasonSportKey);
   const regularSeasonOdds = includeRegularSeason ? regularResponse.data : [];
   const preseasonOdds = includePreseason ? preseasonResponse.data : [];
   let oddsData = mergeOddsGames(regularSeasonOdds, preseasonOdds);
-  let latestQuota = parseQuotaHeaders(preseasonResponse?.headers)
-    || parseQuotaHeaders(regularResponse?.headers);
-
   const gammaMerge = await attachGammaPolymarket(
     sport,
     sportKey,
     oddsData,
     markets,
-    request
+    request,
+    now
   );
   oddsData = gammaMerge.games;
 
   const filePath = path.join(ODDS_DIR, `${fileName}.json`);
   writeFile(filePath, serializeCoreOdds(oddsData));
+  const completedAt = now().toISOString();
   console.log(
     `Fetched ${regularSeasonOdds.length} regular-season and ${preseasonOdds.length} preseason ${sport} games with odds`
   );
@@ -1430,6 +1474,7 @@ async function fetchSeasonOdds(config, dependencies = {}) {
 
   return {
     sport,
+    completedAt,
     gameCount: oddsData.length,
     regularSeasonGameCount: regularSeasonOdds.length,
     preseasonGameCount: preseasonOdds.length,
@@ -1442,6 +1487,7 @@ async function fetchSeasonOdds(config, dependencies = {}) {
 async function fetchOdds(config, dependencies = {}) {
   const request = dependencies.fetchRequest || fetchWithRetry;
   const writeFile = dependencies.writeFile || writeFileAtomically;
+  const now = dependencies.now || (() => new Date());
   const {
     sport,
     sportKey,
@@ -1452,14 +1498,15 @@ async function fetchOdds(config, dependencies = {}) {
 
   try {
     if (config.preseasonSportKey) {
-      return await fetchSeasonOdds(config, { fetchRequest: request, writeFile });
+      return await fetchSeasonOdds(config, { fetchRequest: request, writeFile, now });
     }
 
     const baseballWindowConfig = BASEBALL_EVENT_WINDOW_SPORTS[sportKey];
     if (baseballWindowConfig) {
       return await fetchBaseballOddsByEventWindow(config, baseballWindowConfig, {
         fetchRequest: request,
-        writeFile
+        writeFile,
+        now
       });
     }
 
@@ -1482,17 +1529,20 @@ async function fetchOdds(config, dependencies = {}) {
       sportKey,
       oddsData,
       markets,
-      request
+      request,
+      now
     );
     oddsData = gammaMerge.games;
 
     const filePath = path.join(ODDS_DIR, `${fileName}.json`);
     writeFile(filePath, serializeCoreOdds(oddsData));
+    const completedAt = now().toISOString();
 
     console.log(`${sport} odds saved to ${filePath}`);
 
     return {
       sport,
+      completedAt,
       gameCount: oddsData.length,
       estimatedCredits: estimateCredits(config),
       quota: latestQuota,
@@ -1514,22 +1564,23 @@ async function fetchOdds(config, dependencies = {}) {
   }
 }
 
-function buildSummarySport(sportConfig, attempt, previous, nowIso) {
+function buildSummarySport(sportConfig, attempt, previous, runStartedAt) {
   const successful = Boolean(attempt && !attempt.error);
   const failed = Boolean(attempt?.error);
   const summarySport = {
     sport: sportConfig.sport,
     gameCount: successful ? attempt.gameCount : (previous ? previous.gameCount : 0),
     fileName: `${sportConfig.fileName}.json`,
-    lastFetched: successful ? nowIso : (previous ? previous.lastFetched : null)
+    lastFetched: successful ? attempt.completedAt : (previous?.lastFetched ?? null),
+    lastFetchStartedAt: successful ? runStartedAt : (previous?.lastFetchStartedAt ?? null)
   };
 
   if (successful) {
-    summarySport.lastAttemptAt = nowIso;
+    summarySport.lastAttemptAt = runStartedAt;
     summarySport.lastAttemptStatus = 'success';
     summarySport.lastError = null;
   } else if (failed) {
-    summarySport.lastAttemptAt = nowIso;
+    summarySport.lastAttemptAt = runStartedAt;
     summarySport.lastAttemptStatus = 'failed';
     summarySport.lastError = attempt.error;
   } else if (previous?.lastAttemptAt || previous?.lastAttemptStatus || previous?.lastError) {
@@ -1592,17 +1643,19 @@ async function fetchAllOdds() {
     const previous = loadPreviousSummary();
     const lastFetched = lastFetchedFromSummary(previous);
     const inSeason = SPORTS.filter(s => isSportActive(s, now));
+    const runStartedAt = now.toISOString();
     const publicationContext = {
       configuredFiles: SPORTS.map(s => `${s.fileName}.json`),
       activeFiles: new Set(inSeason.map(s => `${s.fileName}.json`)),
-      sourceParent,
-      observedAtUtc: now.toISOString()
+      sourceParent
     };
     const due = inSeason.filter(s =>
-      isForced || isSportDue(s, lastFetched[`${s.fileName}.json`]?.lastFetched, now)
+      isForced || isSportDue(s, getLastFetchStartedAt(lastFetched[`${s.fileName}.json`]), now)
     );
     if (due.length === 0) {
-      writeOmissionTransitions(previous, inSeason, publicationContext);
+      writeOmissionTransitions(previous, inSeason, {
+        ...publicationContext, observedAtUtc: new Date().toISOString()
+      });
       console.log(inSeason.length === 0
         ? 'No sports in season. No API quota used.'
         : 'In-season sports are not due yet. No API quota used.');
@@ -1613,7 +1666,15 @@ async function fetchAllOdds() {
     }
     console.log(`Fetching this run${isForced ? ' (forced)' : ''}: ${due.map(s => s.sport).join(', ')}`);
 
-    const providerStatus = await fetchProviderStatus();
+    let lastObservedQuota = null;
+    const requestWithQuota = (url, params, maxRetries, delay) => fetchWithRetry(url, params, maxRetries, delay, {
+      onHeaders: headers => {
+        if (url.startsWith(ODDS_API_SPORTS_URL)) {
+          lastObservedQuota = parseQuotaHeaders(headers) || lastObservedQuota;
+        }
+      }
+    });
+    const providerStatus = await fetchProviderStatus(requestWithQuota);
     const dueWithAvailability = due.map(sport => {
       if (!sport.preseasonSportKey) return sport;
       const planned = resolveSeasonFeeds(sport, providerStatus.availableSportKeys, now);
@@ -1634,9 +1695,7 @@ async function fetchAllOdds() {
     });
 
     if (quotaAllowed.length === 0) {
-      writeOmissionTransitions(previous, inSeason, publicationContext);
       console.log('No due sports fit within the remaining quota reserve. No paid API quota used.');
-      return;
     }
     
     const digests = new Map();
@@ -1644,25 +1703,26 @@ async function fetchAllOdds() {
       writeFileAtomically(filePath, contents);
       digests.set(path.basename(filePath), artifactDigest(contents));
     };
-    const results = await Promise.all(quotaAllowed.map(s => fetchOdds(s, { writeFile: writeArtifact })));
+    const results = await Promise.all(quotaAllowed.map(s => fetchOdds(s, {
+      fetchRequest: requestWithQuota,
+      writeFile: writeArtifact
+    })));
     
     // Map every selected league's attempt, including failures. A green workflow is
     // not proof that every league refreshed; summary.json is the per-league receipt.
-    const nowIso = publicationContext.observedAtUtc;
     const attemptedByFile = {};
     quotaAllowed.forEach((s, i) => {
       if (results[i]) attemptedByFile[`${s.fileName}.json`] = results[i];
     });
-    const latestQuota = results
-      .map(result => result?.quota)
-      .filter(Boolean)
-      .pop() || quotaBefore;
+    const latestQuota = quotaAllowed.length > 0
+      ? await refreshQuotaAfterCollection(lastObservedQuota)
+      : lastObservedQuota;
     const failedAttempts = results.filter(result => result?.error);
     
     // Build summary for all in-season sports, carrying forward last-fetch state
     // for any in-season sport not (successfully) fetched on this run.
     const summary = {
-      lastUpdated: nowIso,
+      lastUpdated: new Date().toISOString(),
       quota: latestQuota ? {
         remaining: latestQuota.remaining,
         used: latestQuota.used,
@@ -1680,11 +1740,12 @@ async function fetchAllOdds() {
         s,
         attemptedByFile[fileKey],
         lastFetched[fileKey],
-        nowIso
+        runStartedAt
       ));
     });
     summary.publication = buildPublication(previous.publication, {
       ...publicationContext,
+      observedAtUtc: summary.lastUpdated,
       attempts: new Map(Object.entries(attemptedByFile)),
       digests
     });
@@ -1698,6 +1759,8 @@ async function fetchAllOdds() {
       console.warn(
         `Odds fetching completed with ${failedAttempts.length} failed league attempt(s): ${failedAttempts.map(result => result.sport).join(', ')}`
       );
+    } else if (quotaSkipped.length > 0) {
+      console.warn(`Odds fetching completed with ${quotaSkipped.length} quota-skipped league(s).`);
     } else {
       console.log('Enhanced odds fetching completed successfully!');
     }
@@ -1731,6 +1794,7 @@ module.exports = {
   serializeCoreOdds,
   writeFileAtomically,
   fetchOdds,
+  getLastFetchStartedAt,
   isPrimaryGammaGameEvent,
   isSportActive,
   isSportDue,
