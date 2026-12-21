@@ -108,7 +108,7 @@ function successfulReceipts(publication) {
       const startedAt = new Date(Date.parse(entry.observedAtUtc) - 1000).toISOString();
       return {
         fileName, gameCount: entry.kind === 'empty' ? 0 : 1, lastFetched: entry.observedAtUtc,
-        lastFetchStartedAt: startedAt, lastAttemptAt: startedAt, lastAttemptStatus: 'success'
+        lastFetchStartedAt: startedAt, lastAttemptAt: entry.observedAtUtc, lastAttemptStatus: 'success'
       };
     });
 }
@@ -410,6 +410,8 @@ try {
     { lastFetchStartedAt: undefined },
     { lastFetchStartedAt: 'bad timestamp', lastAttemptAt: 'bad timestamp' },
     { lastAttemptAt: firstAt },
+    { lastAttemptAt: new Date(Date.parse(firstEplCompletion) - 1000).toISOString() },
+    { lastFetchStartedAt: firstAt },
     { lastFetchStartedAt: firstAt, lastAttemptAt: firstAt }
   ]) {
     const receipts = successfulReceipts(initialAccepted);
@@ -429,6 +431,36 @@ try {
   assert.equal(approved.status, 0, approved.stderr);
   const approvedHead = git(remote, 'rev-parse', 'refs/heads/main');
   assert.equal(git(winner, 'rev-parse', 'HEAD^1'), capturedParent);
+
+  // A staggered run must accept its newly recovered successful sport without
+  // silently altering an untouched receipt produced by the previous clock contract.
+  const compatibilityRepo = path.join(root, 'retained-clock-compatibility');
+  git(root, 'clone', remote, compatibilityRepo);
+  configure(compatibilityRepo);
+  const legacySummary = JSON.parse(fs.readFileSync(path.join(compatibilityRepo, 'odds', 'summary.json'), 'utf8'));
+  const legacyReceipt = legacySummary.sports.find(receipt => receipt.fileName === epl);
+  legacyReceipt.lastAttemptAt = legacyReceipt.lastFetchStartedAt;
+  writeSummary(compatibilityRepo, initialAccepted, legacySummary.sports, legacySummary.lastUpdated);
+  git(compatibilityRepo, 'add', 'odds/summary.json');
+  git(compatibilityRepo, 'commit', '-m', 'Fixture retains the previously published successful run-start attempt clock');
+  const legacyParent = git(compatibilityRepo, 'rev-parse', 'HEAD');
+  const nextPublication = buildPublication(initialAccepted, {
+    ...next, sourceParent: legacyParent,
+    attempts: new Map([[ncaaf, { gameCount: 0, completedAt: nextNcaafCompletion }]]),
+    digests: new Map([[ncaaf, artifactDigest('[]')]])
+  });
+  const repairedReceipts = successfulReceipts(nextPublication).map(receipt => receipt.fileName === epl ? legacyReceipt : receipt);
+  writeArtifact(compatibilityRepo, ncaaf, '[]');
+  writeSummary(compatibilityRepo, nextPublication, repairedReceipts);
+  git(compatibilityRepo, 'add', 'odds/summary.json', `odds/${ncaaf}`);
+  const validatedStaggered = spawnSync(process.execPath, [path.join(__dirname, 'scripts', 'validate-staged-publication.js'), legacyParent],
+    { cwd: compatibilityRepo, encoding: 'utf8' });
+  assert.equal(validatedStaggered.status, 0, validatedStaggered.stderr);
+  assert.deepEqual(nextPublication.leagues[epl], initialAccepted.leagues[epl]);
+  assert.deepEqual(JSON.parse(git(compatibilityRepo, 'show', ':odds/summary.json')).sports.find(receipt => receipt.fileName === epl), legacyReceipt);
+  assert.equal(git(compatibilityRepo, 'diff', '--cached', '--name-only', '--', `odds/${epl}`), '');
+  console.log('Staged successful timestamp compatibility passed with untouched legacy retained receipt and immutable artifact.');
+
   verifyTransportRetries(root, remote);
   const discarded = publish(delayed, capturedParent);
   assert.equal(discarded.status, 0, discarded.stderr);

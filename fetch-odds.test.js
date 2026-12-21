@@ -58,7 +58,8 @@ const success = buildSummarySport(sport, {
 }, previous, nowIso);
 assert.equal(success.lastFetched, completedAt);
 assert.equal(success.lastFetchStartedAt, nowIso);
-assert.equal(success.lastAttemptAt, nowIso);
+assert.equal(success.lastAttemptAt, completedAt);
+assert.notEqual(success.lastAttemptAt, success.lastFetchStartedAt);
 assert.equal(success.lastAttemptStatus, 'success');
 assert.equal(success.lastError, null);
 assert.equal(success.gameCount, 7);
@@ -85,6 +86,17 @@ assert.equal(notDue.lastFetchStartedAt, null);
 assert.equal(notDue.lastAttemptAt, previous.lastAttemptAt);
 assert.equal(notDue.lastAttemptStatus, previous.lastAttemptStatus);
 assert.equal(notDue.lastError, null);
+
+const retainedLegacySuccess = buildSummarySport(sport, undefined, { ...success, lastAttemptAt: nowIso }, nowIso);
+assert.equal(retainedLegacySuccess.lastFetched, completedAt);
+assert.equal(retainedLegacySuccess.lastFetchStartedAt, nowIso);
+assert.equal(retainedLegacySuccess.lastAttemptAt, nowIso, 'A skipped league cannot rewrite previously recorded attempt evidence.');
+
+const successfulEmpty = buildSummarySport(sport, { sport: 'WNBA', gameCount: 0, completedAt }, previous, nowIso);
+assert.equal(successfulEmpty.gameCount, 0);
+assert.equal(successfulEmpty.lastAttemptAt, successfulEmpty.lastFetched);
+assert.equal(successfulEmpty.lastFetched, completedAt);
+assert.equal(successfulEmpty.lastFetchStartedAt, nowIso);
 
 const firstFailure = buildSummarySport(sport, {
   sport: 'WNBA',
@@ -165,7 +177,7 @@ assert.equal(eplSummary.fileName, 'epl.json');
 assert.equal(eplSummary.sport, 'epl');
 assert.equal(eplSummary.gameCount, 10);
 assert.equal(eplSummary.lastFetched, completedAt);
-assert.equal(eplSummary.lastAttemptAt, nowIso);
+assert.equal(eplSummary.lastAttemptAt, completedAt);
 assert.equal(eplSummary.lastAttemptStatus, 'success');
 const failedEplSummary = buildSummarySport(epl, {
   sport: 'epl',
@@ -959,6 +971,7 @@ async function testFetchCompletionTimestamps() {
     const summary = buildSummarySport(config, result, undefined, nowIso);
     assert.equal(summary.lastFetched, finishedAt);
     assert.equal(summary.lastFetchStartedAt, nowIso);
+    assert.equal(summary.lastAttemptAt, finishedAt, 'The successful per-league receipt and artifact completion clock must agree.');
     if (config === epl) {
       const [usBook, gammaBook] = writes[0][0].bookmakers;
       assert.deepEqual(usBook, providerBook);

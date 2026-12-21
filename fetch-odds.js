@@ -1576,7 +1576,7 @@ function buildSummarySport(sportConfig, attempt, previous, runStartedAt) {
   };
 
   if (successful) {
-    summarySport.lastAttemptAt = runStartedAt;
+    summarySport.lastAttemptAt = attempt.completedAt;
     summarySport.lastAttemptStatus = 'success';
     summarySport.lastError = null;
   } else if (failed) {

@@ -67,7 +67,7 @@ for (const [file, entry] of Object.entries(entries)) {
     continue;
   }
   if (receipt.lastAttemptStatus !== 'success' || !isTimestamp(receipt.lastFetchStartedAt) ||
-      receipt.lastAttemptAt !== receipt.lastFetchStartedAt ||
+      receipt.lastAttemptAt !== receipt.lastFetched ||
       Date.parse(receipt.lastFetchStartedAt) > Date.parse(receipt.lastFetched)) {
     throw new Error(`Staged odds events do not match the successful sports receipt for ${file}`);
   }

@@ -338,7 +338,7 @@ For US sportsbooks, `last_update` preserves the timestamps supplied by the provi
       "fileName": "nfl.json",
       "lastFetched": "2026-09-19T09:55:25.820Z",
       "lastFetchStartedAt": "2026-09-19T09:55:21.767Z",
-      "lastAttemptAt": "2026-09-19T09:55:21.767Z",
+      "lastAttemptAt": "2026-09-19T09:55:25.820Z",
       "lastAttemptStatus": "success",
       "lastError": null
     }
@@ -347,7 +347,7 @@ For US sportsbooks, `last_update` preserves the timestamps supplied by the provi
 ```
 
 - `lastFetched` records completion of the league's successful collection and local file write, including a US-only snapshot when Gamma fails.
-- `lastFetchStartedAt` records the successful run's start for cadence gating. `lastAttemptAt` records the most recent attempted run's start, including failures.
+- `lastFetchStartedAt` records the successful run's start for cadence gating. For a successful attempt, `lastAttemptAt` equals `lastFetched` and the league publication's `observedAtUtc`. A failed attempt records its run's start in `lastAttemptAt` and preserves the previous successful clocks and publication. A skipped league retains its previous receipt.
 - `lastUpdated` records when the combined summary was prepared after collection. It can advance without a successful league fetch.
 
 Older summaries used the run's start for `lastFetched` and `lastUpdated`. A league with a missing or null `lastFetchStartedAt` may still carry a legacy run-start `lastFetched`, which the scheduler uses until that league next fetches successfully.
