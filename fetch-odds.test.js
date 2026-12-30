@@ -846,8 +846,8 @@ assert.equal(nflSpread.outcomes.find(outcome => outcome.name === 'Chicago Bears'
 assert.equal(nflSpread.outcomes.find(outcome => outcome.name === 'Minnesota Vikings').point, 3.5);
 
 const unknownQuota = selectSportsWithinQuota([epl], null);
-assert.equal(unknownQuota.selected.length, 1);
-assert.equal(unknownQuota.skipped.length, 0);
+assert.equal(unknownQuota.selected.length, 0);
+assert.equal(unknownQuota.skipped.length, 1);
 const fullQuota = selectSportsWithinQuota([epl], { remaining: 24 });
 assert.equal(fullQuota.selected.length, 1);
 assert.equal(fullQuota.skipped.length, 0);

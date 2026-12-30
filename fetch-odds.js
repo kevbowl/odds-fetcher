@@ -136,8 +136,8 @@ const GAMMA_SERIES_BY_SPORT_KEY = {
   [KBO_SPORT_KEY]: '10370'
 };
 
-// The workflow cron wakes the script this often; fetchEveryMinutes values are
-// multiples of it. The Odds API bills 1 credit per market, per region, per
+// Baseline cadence. One external dispatch per minute also serves pregame slots.
+// The Odds API bills 1 credit per market, per region, per
 // request (World Cup h2h,totals x us = 2 credits). Polymarket is read from
 // Gamma for free and does not add Odds API credits.
 const RUN_EVERY_MIN = 5;
@@ -153,7 +153,7 @@ const SPORTS = [
     markets: 'h2h,totals',
     regions: DEFAULT_REGIONS,
     window: { start: '2026-06-07T00:00:00Z', end: '2026-07-20T00:00:00Z' },
-    fetchEveryMinutes: 5, // every scheduled run
+    fetchEveryMinutes: 5,
   },
   {
     // Same soccer profile as World Cup: three-way h2h (home/away/Draw) + totals.
@@ -1142,6 +1142,65 @@ function isSportDue(sport, lastFetchStartedAt, now = new Date()) {
   return elapsedMin >= every - RUN_EVERY_MIN / 2;
 }
 
+const MINUTE = 60_000;
+const PREGAME_WINDOW = 120 * MINUTE;
+
+// Only a digest-bound, recent occurrence may accelerate a whole league. We
+// never narrow the full artifact to the games that triggered the refresh.
+function hasPregameEvent(sport, state, entry, now, read) {
+  const observed = parseTimestampMs(entry?.observedAtUtc);
+  if (entry?.kind !== 'available' || observed == null || observed > now ||
+      now - observed > 10 * MINUTE || state?.lastFetched !== entry.observedAtUtc) return false;
+  const bytes = read(path.join(ODDS_DIR, sport.fileName + '.json'));
+  if (artifactDigest(bytes) !== entry.artifactSha256) throw new Error('Unverified schedule artifact');
+  const rows = JSON.parse(bytes);
+  if (!Array.isArray(rows) || state.gameCount !== rows.length) throw new Error('Bad schedule count');
+  const keys = new Set([sport.sportKey, sport.preseasonSportKey].filter(Boolean));
+  const ids = new Set();
+  for (const game of rows) {
+    const stamp = typeof game?.commence_time === 'string' ? parseTimestampMs(game.commence_time) : null;
+    const canonical = stamp == null ? null : new Date(stamp).toISOString();
+    if (!keys.has(game?.sport_key) || typeof game.id !== 'string' || !game.id.trim() ||
+        ids.has(game.id) || !canonical || (game.commence_time !== canonical &&
+        game.commence_time !== canonical.replace('.000Z', 'Z'))) {
+      console.warn('Skipping pregame acceleration for invalid schedule identity:', sport.fileName);
+      return false;
+    }
+    ids.add(game.id);
+  }
+  return [...keys].some(key => filterRetractedSourceEvents(key, rows.filter(g => g.sport_key === key))
+    .some(game => {
+      const ms = Date.parse(game.commence_time) - now;
+      return ms > 0 && ms <= PREGAME_WINDOW;
+    }));
+}
+
+function planDispatch(inSeason, previous, stateByFile, now, force = false, read = fs.readFileSync) {
+  const regular = [], accelerated = [];
+  const at = now.getTime();
+  const entries = readPublicationEntries(previous.publication);
+  for (const sport of inSeason) {
+    if (!isSportActive(sport, now)) continue;
+    const file = sport.fileName + '.json';
+    const state = stateByFile[file];
+    const start = getLastFetchStartedAt(state);
+    // A failed attempt has no successful start of its own. Its attempt time
+    // suppresses duplicate dispatches without refreshing lastFetched.
+    const last = Math.max(parseTimestampMs(start) ?? -Infinity,
+      state?.lastAttemptStatus === 'failed' ? parseTimestampMs(state.lastAttemptAt) ?? -Infinity : -Infinity);
+    if (Math.floor(last / MINUTE) >= Math.floor(at / MINUTE)) continue;
+    const interval = sport.fetchEveryMinutes * MINUTE;
+    if (force || (Math.floor(last / interval) < Math.floor(at / interval) &&
+        isSportDue(sport, Number.isFinite(last) ? new Date(last).toISOString() : null, now))) {
+      regular.push(sport);
+      continue;
+    }
+    if (hasPregameEvent(sport, state, entries[file], at, read)) accelerated.push(sport);
+  }
+  // Preserve priority for baseline discovery when the provider reports low credits.
+  return regular.concat(accelerated);
+}
+
 // Ensure odds directory exists
 if (!fs.existsSync(ODDS_DIR)) {
   fs.mkdirSync(ODDS_DIR, { recursive: true });
@@ -1169,6 +1228,7 @@ async function fetchJson(url, params, options = {}) {
         accept: 'application/json',
         'user-agent': 'odds-fetcher'
       },
+      redirect: 'error',
       signal: controller.signal
     });
     const headers = Object.fromEntries(response.headers.entries());
@@ -1204,6 +1264,9 @@ async function fetchJson(url, params, options = {}) {
 // Retry logic for API calls
 async function fetchWithRetry(url, params, maxRetries = 3, delay = 1000, options = {}) {
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    // Reserve synchronously before every send, including a failed prior
+    // transmission. Refusal is terminal and never enters the retry loop.
+    options.beforeAttempt?.(url, params);
     try {
       console.log(`API attempt ${attempt}/${maxRetries}...`);
       return await fetchJson(url, params, options);
@@ -1239,7 +1302,7 @@ async function fetchProviderStatus(request = fetchWithRetry) {
       availableSportKeys: parseAvailableSportKeys(response.data)
     };
   } catch (error) {
-    console.warn(`Quota check failed (${error.message}); proceeding with cadence guards only.`);
+    console.warn(`Quota check failed (${error.message}); paid requests disabled.`);
     return { quota: null, availableSportKeys: null };
   }
 }
@@ -1263,11 +1326,8 @@ async function refreshQuotaAfterCollection(lastObservedQuota) {
 }
 
 function selectSportsWithinQuota(sports, quota) {
-  if (!quota || quota.remaining === null) {
-    return { selected: sports, skipped: [] };
-  }
-
-  let spendable = quota.remaining - QUOTA_RESERVE_CREDITS;
+  let spendable = Number.isSafeInteger(quota?.remaining)
+    ? quota.remaining - QUOTA_RESERVE_CREDITS : 0;
   const selected = [];
   const skipped = [];
 
@@ -1282,6 +1342,33 @@ function selectSportsWithinQuota(sports, quota) {
   });
 
   return { selected, skipped };
+}
+
+// A dispatched request can be billed even when its response is lost.
+// Never refill from concurrent headers or borrow another league's allocation.
+function requestBudget(selected, quota) {
+  const held = new Map(selected.map(s => [s.fileName, estimateCredits(s)]));
+  let spare = (Number.isSafeInteger(quota?.remaining) ? quota.remaining : 0) -
+    QUOTA_RESERVE_CREDITS - selected.reduce((n, s) => n + estimateCredits(s), 0);
+  if (selected.length && (spare < 0 || held.size !== selected.length)) throw new Error('Invalid reservation');
+  return (sport, url, params) => {
+    const allocation = held.get(sport.fileName);
+    if (allocation == null) throw new Error('Unreserved sport');
+    if (url === GAMMA_API_BASE + '/events' ||
+        (BASEBALL_EVENT_WINDOW_SPORTS[sport.sportKey] &&
+         url === ODDS_API_SPORTS_URL + sport.sportKey + '/events')) return;
+    const keys = [];
+    if (sport.includeRegularSeason !== false) keys.push(sport.sportKey);
+    if (sport.includePreseason && sport.preseasonSportKey) keys.push(sport.preseasonSportKey);
+    if (!keys.some(key => url === ODDS_API_SPORTS_URL + key + '/odds/')) {
+      throw new Error('Unrecognized provider target');
+    }
+    const cost = countCsvValues(params.markets) * countCsvValues(params.regions);
+    if (!cost || params.regions !== sport.regions || params.markets !== sport.markets ||
+        cost > allocation + spare) throw new Error('Provider reserve prevents another paid request');
+    spare -= Math.max(0, cost - allocation);
+    held.set(sport.fileName, Math.max(0, allocation - cost));
+  };
 }
 
 async function fetchBaseballOddsByEventWindow(config, windowConfig, dependencies = {}) {
@@ -1639,9 +1726,7 @@ async function fetchAllOdds() {
     }
 
     const now = new Date();
-    // Production uses workflow_dispatch at RUN_EVERY_MIN cadence, so only
-    // FORCE_FETCH bypasses cadence. The quota reserve still applies before
-    // paid API calls.
+    // Manual dispatch cannot repeat an attempted UTC minute or bypass quota.
     const isForced = process.env.FORCE_FETCH === 'true';
     const previous = loadPreviousSummary();
     const lastFetched = lastFetchedFromSummary(previous);
@@ -1652,9 +1737,7 @@ async function fetchAllOdds() {
       activeFiles: new Set(inSeason.map(s => `${s.fileName}.json`)),
       sourceParent
     };
-    const due = inSeason.filter(s =>
-      isForced || isSportDue(s, getLastFetchStartedAt(lastFetched[`${s.fileName}.json`]), now)
-    );
+    const due = planDispatch(inSeason, previous, lastFetched, now, isForced);
     if (due.length === 0) {
       writeOmissionTransitions(previous, inSeason, {
         ...publicationContext, observedAtUtc: new Date().toISOString()
@@ -1670,7 +1753,8 @@ async function fetchAllOdds() {
     console.log(`Fetching this run${isForced ? ' (forced)' : ''}: ${due.map(s => s.sport).join(', ')}`);
 
     let lastObservedQuota = null;
-    const requestWithQuota = (url, params, maxRetries, delay) => fetchWithRetry(url, params, maxRetries, delay, {
+    const requestWithQuota = (url, params, maxRetries, delay, beforeAttempt) => fetchWithRetry(url, params, maxRetries, delay, {
+      beforeAttempt,
       onHeaders: headers => {
         if (url.startsWith(ODDS_API_SPORTS_URL)) {
           lastObservedQuota = parseQuotaHeaders(headers) || lastObservedQuota;
@@ -1706,8 +1790,10 @@ async function fetchAllOdds() {
       writeFileAtomically(filePath, contents);
       digests.set(path.basename(filePath), artifactDigest(contents));
     };
+    const charge = requestBudget(quotaAllowed, quotaBefore);
     const results = await Promise.all(quotaAllowed.map(s => fetchOdds(s, {
-      fetchRequest: requestWithQuota,
+      fetchRequest: (url, params, retries, delay) =>
+        requestWithQuota(url, params, retries, delay, (target, query) => charge(s, target, query)),
       writeFile: writeArtifact
     })));
     
@@ -1810,6 +1896,9 @@ module.exports = {
   parseAvailableSportKeys,
   probabilityToAmerican,
   RUN_EVERY_MIN,
+  planDispatch,
+  requestBudget,
+  fetchWithRetry,
   selectSportsWithinQuota,
   teamMatches
 };

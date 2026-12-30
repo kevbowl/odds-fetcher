@@ -18,7 +18,7 @@ curl -s https://raw.githubusercontent.com/kevbowl/odds-fetcher/main/odds/nfl.jso
 curl -s https://raw.githubusercontent.com/kevbowl/odds-fetcher/main/odds/summary.json
 ```
 
-Each league file is an [Odds API v4](https://the-odds-api.com/liveapi/guides/v4/) event array. Timestamps are ISO 8601 UTC. In-season fetches target a five-minute cadence. Use the league's `lastFetched` in `odds/summary.json` to assess collection freshness and its individual `last_update` fields to assess quote age. Git records changes to tracked file contents.
+Each league file is an [Odds API v4](https://the-odds-api.com/liveapi/guides/v4/) event array. Timestamps are ISO 8601 UTC. In-season collection targets five minutes outside the final two hours and one UTC minute slot per league during pregame windows. This requires the minute dispatch described below. Use the league's `lastFetched` in `odds/summary.json` to assess collection freshness and its individual `last_update` fields to assess quote age. Git records changes to tracked file contents.
 
 ## Example payloads
 
@@ -159,7 +159,7 @@ Men's Champions League (`odds/ucl.json`) uses that same three-way `h2h` plus tot
 ```text
                           +------------------+
                           | cron-job.org     |
-                          | POST every 5 min |
+                          | POST every 1 min |
                           +--------+---------+
                                    |
                                    v
@@ -284,7 +284,11 @@ On a miss, an ambiguous match, or a Gamma failure, the US books still publish an
 
 ## Scheduling and quota
 
-A league is fetched on a dispatch only when it is in season, is due based on `lastFetchStartedAt` (the start of its last successful collection run), and the estimated Odds API cost fits above the reserve. The five-minute cadence allows 2.5 minutes of slack for dispatch jitter. `FORCE_FETCH=true` bypasses the elapsed-time check. Season and quota checks still apply.
+One external job dispatches once a minute. The existing serialized workflow and `planDispatch` own all 12 league schedules. The baseline uses five-minute UTC slots with a 2½-minute jitter guard. A verified upcoming event inside (now, now + 120 minutes] makes the league eligible once per UTC minute. The evidence must be from a matching digest and successful observation within ten minutes, with a valid occurrence in the correct sport. Overlapping games share one league collection. All paths still publish the complete league, including later games. Seasonal, preseason, baseball window and retraction rules remain in force.
+
+The last published attempt suppresses repeats within a UTC minute, including a failed attempt. A force request still honors that limit, season and quota. A lost run that never publishes a receipt cannot suppress a subsequent dispatch. The interval is a slot target. Queueing and provider delays can leave gaps or put two observations less than 60 seconds apart. Never synthesize a skipped observation.
+
+Baseline collections have priority within a dispatch. Missing or invalid quota now prevents paid collection. Each actual paid attempt consumes its own reservation, including retries and extra baseball batches. Additional requests require unallocated headroom above the provider reserve. A failed response cannot refund its allocation. Later concurrent headers cannot replenish this run's allowance. Failed and skipped collections never refresh a successful generation.
 
 ### Credits
 
@@ -299,7 +303,7 @@ Before any paid request, the fetcher reads quota headers from `/sports` and rese
 | Preseason add-on | NFL or NBA, only while available | 3 | 1 | 3 |
 | Windowed baseball | MLB, KBO | 3 | 1 typical (event-id batch); 2 in fallback | 6 |
 
-Baseball event ids are batched 50 per request, so a very large slate can cost more than one paid call. The quota gate always reserves the two-call baseball maximum (6 credits) before starting that league.
+Baseball event ids are batched 50 per request, so a very large slate can cost more than one paid call. The initial reservation covers two calls (6 credits). Extra batches and a fallback each require their own remaining allowance.
 
 Default reserve is 20 credits (`ODDS_API_QUOTA_RESERVE_CREDITS`). Usage is recorded in `odds/summary.json` and in The Odds API dashboard.
 
@@ -380,7 +384,7 @@ Source-event corrections are recorded in [the retractions ledger](retractions/so
 | `ODDS_API_KEY` | Required | The Odds API credential |
 | `ODDS_API_TIMEOUT_MS` | `15000` | Per-request timeout; minimum 1,000 ms |
 | `ODDS_API_QUOTA_RESERVE_CREDITS` | `20` | Credits kept in reserve |
-| `FORCE_FETCH` | `false` | Fetch every active league immediately when `true` |
+| `FORCE_FETCH` | `false` | Bypass ordinary intervals, subject to minute, season and reserve checks |
 
 ## Setup
 
@@ -398,13 +402,21 @@ Store `ODDS_API_KEY` under **Settings → Secrets and variables → Actions**. [
 
 Manual runs: **Actions → Fetch Odds Cron → Run workflow**. They follow the same gating as external dispatches. There is no GitHub `schedule` trigger.
 
+### Release and rollback
+
+**Decision authority.** This shared source can affect consumer freshness, price selection, paid evaluations and pick supply. It cannot itself change probability, risk or staking policy. Confirm the existing provider balance, runner duration, GitHub capacity and downstream backlog before accelerating. Preserve the sole writer and exact-parent validation. The default five-minute dispatch remains viable during staging.
+
+After a successful baseline publication, change the existing cron-job.org entry in place. Never add a second job. Verify dispatch spacing, workflow completion, unchanged generations outside the window, all game counts, successful receipts and payment headers. During a real pregame window verify multiple consecutive new generations in the affected leagues. Compare actual market clocks, snapshot cursor lag, service health and picks, passes and deferrals by league. A no-pick outcome is valid. Return to `*/5 * * * *` on missed base collections, quota pressure, publication gaps, repeated errors or ingestion or supply regressions. Revert code separately if needed. Never roll back the automated odds files.
+
+For immediate notification use a GitHub repository push webhook on main. A receiver must authenticate the notification and independently verify the exact parent, new generation, receipt, digest and retraction inventory against main. A retained generation is not a new price. Workflow completion alone is insufficient. The Pascal Timing reader has no live recommendation authority.
+
 ### cron-job.org
 
 | Setting | Value |
 |---|---|
 | Method | `POST` |
 | URL | `https://api.github.com/repos/kevbowl/odds-fetcher/actions/workflows/fetch-odds-cron.yml/dispatches` |
-| Schedule | `*/5 * * * *` |
+| Target schedule after release | `* * * * *` |
 | Time zone | `Asia/Singapore` |
 | Body | `{"ref":"main"}` |
 | Expected response | `204 No Content` |
