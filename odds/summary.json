@@ -1,9 +1,9 @@
 {
-  "lastUpdated": "2027-01-01T18:15:45.446Z",
+  "lastUpdated": "2027-01-01T18:16:33.350Z",
   "quota": {
-    "remaining": 4993573,
-    "used": 6427,
-    "lastRequestCost": 2,
+    "remaining": 4993565,
+    "used": 6435,
+    "lastRequestCost": 3,
     "reserveCredits": 20
   },
   "status": "healthy",
@@ -12,9 +12,9 @@
       "sport": "epl",
       "gameCount": 20,
       "fileName": "epl.json",
-      "lastFetched": "2027-01-01T18:15:44.712Z",
-      "lastFetchStartedAt": "2027-01-01T18:15:43.671Z",
-      "lastAttemptAt": "2027-01-01T18:15:44.712Z",
+      "lastFetched": "2027-01-01T18:16:33.310Z",
+      "lastFetchStartedAt": "2027-01-01T18:16:32.288Z",
+      "lastAttemptAt": "2027-01-01T18:16:33.310Z",
       "lastAttemptStatus": "success",
       "lastError": null
     },
@@ -64,9 +64,9 @@
       "sport": "NHL",
       "gameCount": 19,
       "fileName": "nhl.json",
-      "lastFetched": "2027-01-01T18:15:44.204Z",
-      "lastFetchStartedAt": "2027-01-01T18:15:43.671Z",
-      "lastAttemptAt": "2027-01-01T18:15:44.204Z",
+      "lastFetched": "2027-01-01T18:16:32.828Z",
+      "lastFetchStartedAt": "2027-01-01T18:16:32.288Z",
+      "lastAttemptAt": "2027-01-01T18:16:32.828Z",
       "lastAttemptStatus": "success",
       "lastError": null
     },
@@ -86,16 +86,16 @@
       "sport": "ncaab",
       "gameCount": 32,
       "fileName": "ncaab.json",
-      "lastFetched": "2027-01-01T18:15:44.439Z",
-      "lastFetchStartedAt": "2027-01-01T18:15:43.671Z",
-      "lastAttemptAt": "2027-01-01T18:15:44.439Z",
+      "lastFetched": "2027-01-01T18:16:33.260Z",
+      "lastFetchStartedAt": "2027-01-01T18:16:32.288Z",
+      "lastAttemptAt": "2027-01-01T18:16:33.260Z",
       "lastAttemptStatus": "success",
       "lastError": null
     }
   ],
   "publication": {
     "version": 1,
-    "sourceParent": "ce2d78c0cbc76a191b0d02b62fe6585c4405f184",
+    "sourceParent": "f0e8646c170ce05e723a2f999701cde40be63fd9",
     "leagues": {
       "worldcup.json": {
         "generation": 1,
@@ -105,11 +105,11 @@
         "artifactSha256": null
       },
       "epl.json": {
-        "generation": 9339,
+        "generation": 9340,
         "kind": "available",
-        "sourceParent": "ce2d78c0cbc76a191b0d02b62fe6585c4405f184",
-        "observedAtUtc": "2027-01-01T18:15:44.712Z",
-        "artifactSha256": "7161153e72d9a65e8d8c00c0cd13c444a92395402f2f3170d162227158146e31"
+        "sourceParent": "f0e8646c170ce05e723a2f999701cde40be63fd9",
+        "observedAtUtc": "2027-01-01T18:16:33.310Z",
+        "artifactSha256": "de73e48de4b394b65cc292c12792508cf2dd004def3173e264ad93f126a1479c"
       },
       "laliga.json": {
         "generation": 9197,
@@ -147,11 +147,11 @@
         "artifactSha256": null
       },
       "nhl.json": {
-        "generation": 9951,
+        "generation": 9952,
         "kind": "available",
-        "sourceParent": "ce2d78c0cbc76a191b0d02b62fe6585c4405f184",
-        "observedAtUtc": "2027-01-01T18:15:44.204Z",
-        "artifactSha256": "47d8b2eff67c07618907db75f980a2bd1c993ff16ffa2eed7da90e405c7c52e6"
+        "sourceParent": "f0e8646c170ce05e723a2f999701cde40be63fd9",
+        "observedAtUtc": "2027-01-01T18:16:32.828Z",
+        "artifactSha256": "cdc91e2ce2e607ad958b28b4ed8d47d76bf95aac758a8de224d1fe128c3e485f"
       },
       "nba.json": {
         "generation": 9898,
@@ -161,11 +161,11 @@
         "artifactSha256": "b718f0ec16a46a0c88fcb0ec7ed6db11ddd32465be4e7dfe7d256611ec81c002"
       },
       "ncaab.json": {
-        "generation": 10265,
+        "generation": 10266,
         "kind": "available",
-        "sourceParent": "ce2d78c0cbc76a191b0d02b62fe6585c4405f184",
-        "observedAtUtc": "2027-01-01T18:15:44.439Z",
-        "artifactSha256": "849c4e44928e0c038b4c950ade98aef6e6d1e72f9627f36edc539c6d380ca18f"
+        "sourceParent": "f0e8646c170ce05e723a2f999701cde40be63fd9",
+        "observedAtUtc": "2027-01-01T18:16:33.260Z",
+        "artifactSha256": "ca623e799a2ccaf855167f5bab6bd2244eb030cf7bc9a3e7059c88d0a32e03e0"
       },
       "mlb.json": {
         "generation": 1,
