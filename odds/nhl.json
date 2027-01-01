@@ -10,11 +10,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2027-01-01T01:59:28Z",
+        "last_update": "2027-01-01T02:02:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Colorado Avalanche",
@@ -25,14 +25,56 @@
                 "price": 100
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "key": "fanatics",
+        "title": "Fanatics",
+        "last_update": "2027-01-01T02:02:01Z",
+        "markets": [
           {
-            "key": "spreads",
-            "last_update": "2027-01-01T01:59:28Z",
+            "key": "h2h",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Colorado Avalanche",
-                "price": 2200,
+                "price": -120
+              },
+              {
+                "name": "Utah Mammoth",
+                "price": -110
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "williamhill_us",
+        "title": "Caesars",
+        "last_update": "2027-01-01T02:02:12Z",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2027-01-01T02:02:12Z",
+            "outcomes": [
+              {
+                "name": "Colorado Avalanche",
+                "price": -121
+              },
+              {
+                "name": "Utah Mammoth",
+                "price": -105
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2027-01-01T02:02:12Z",
+            "outcomes": [
+              {
+                "name": "Colorado Avalanche",
+                "price": 1500,
                 "point": -1.5
               },
               {
@@ -44,7 +86,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -53,82 +95,8 @@
               },
               {
                 "name": "Under",
-                "price": -1300,
+                "price": -1450,
                 "point": 3.5
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "key": "fanatics",
-        "title": "Fanatics",
-        "last_update": "2027-01-01T02:00:19Z",
-        "markets": [
-          {
-            "key": "h2h",
-            "last_update": "2027-01-01T02:00:19Z",
-            "outcomes": [
-              {
-                "name": "Colorado Avalanche",
-                "price": -125
-              },
-              {
-                "name": "Utah Mammoth",
-                "price": -105
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "key": "williamhill_us",
-        "title": "Caesars",
-        "last_update": "2027-01-01T01:56:02Z",
-        "markets": [
-          {
-            "key": "h2h",
-            "last_update": "2027-01-01T01:56:02Z",
-            "outcomes": [
-              {
-                "name": "Colorado Avalanche",
-                "price": -950
-              },
-              {
-                "name": "Utah Mammoth",
-                "price": 550
-              }
-            ]
-          },
-          {
-            "key": "spreads",
-            "last_update": "2027-01-01T01:56:02Z",
-            "outcomes": [
-              {
-                "name": "Colorado Avalanche",
-                "price": 118,
-                "point": -1.5
-              },
-              {
-                "name": "Utah Mammoth",
-                "price": -140,
-                "point": 1.5
-              }
-            ]
-          },
-          {
-            "key": "totals",
-            "last_update": "2027-01-01T01:56:02Z",
-            "outcomes": [
-              {
-                "name": "Over",
-                "price": 124,
-                "point": 2.5
-              },
-              {
-                "name": "Under",
-                "price": -154,
-                "point": 2.5
               }
             ]
           }
@@ -137,19 +105,19 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2027-01-01T02:00:51Z",
+        "last_update": "2027-01-01T02:02:23Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Colorado Avalanche",
-                "price": -122
+                "price": -113
               },
               {
                 "name": "Utah Mammoth",
-                "price": -104
+                "price": -113
               }
             ]
           }
@@ -158,11 +126,11 @@
       {
         "key": "betmgm",
         "title": "BetMGM",
-        "last_update": "2027-01-01T02:00:11Z",
+        "last_update": "2027-01-01T02:02:07Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Colorado Avalanche",
@@ -176,32 +144,32 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Colorado Avalanche",
-                "price": 1750,
-                "point": -1.5
+                "price": -10000,
+                "point": 1.5
               },
               {
                 "name": "Utah Mammoth",
-                "price": -10000,
-                "point": 1.5
+                "price": 3300,
+                "point": -1.5
               }
             ]
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Over",
-                "price": 825,
+                "price": 2000,
                 "point": 3.5
               },
               {
                 "name": "Under",
-                "price": -2500,
+                "price": -10000,
                 "point": 3.5
               }
             ]
@@ -211,51 +179,19 @@
       {
         "key": "bovada",
         "title": "Bovada",
-        "last_update": "2027-01-01T01:59:55Z",
+        "last_update": "2027-01-01T02:02:10Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:59:55Z",
+            "last_update": "2027-01-01T02:02:10Z",
             "outcomes": [
               {
                 "name": "Colorado Avalanche",
-                "price": -125
+                "price": -115
               },
               {
                 "name": "Utah Mammoth",
-                "price": -105
-              }
-            ]
-          },
-          {
-            "key": "spreads",
-            "last_update": "2027-01-01T01:59:55Z",
-            "outcomes": [
-              {
-                "name": "Colorado Avalanche",
-                "price": 1200,
-                "point": -1.5
-              },
-              {
-                "name": "Utah Mammoth",
-                "price": -3300,
-                "point": 1.5
-              }
-            ]
-          },
-          {
-            "key": "totals",
-            "last_update": "2027-01-01T01:59:55Z",
-            "outcomes": [
-              {
-                "name": "Over",
-                "price": 550,
-                "point": 3.5
-              },
-              {
-                "name": "Under",
-                "price": -1000,
-                "point": 3.5
+                "price": -115
               }
             ]
           }
@@ -317,12 +253,12 @@
       {
         "key": "polymarket",
         "title": "Polymarket",
-        "last_update": "2027-01-01T02:01:03Z",
+        "last_update": "2027-01-01T02:02:33Z",
         "sid": "1628514",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "Colorado Avalanche",
@@ -338,7 +274,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "Utah Mammoth",
@@ -356,7 +292,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -387,11 +323,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2027-01-01T01:59:28Z",
+        "last_update": "2027-01-01T02:02:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Calgary Flames",
@@ -405,7 +341,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Calgary Flames",
@@ -421,7 +357,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -440,11 +376,11 @@
       {
         "key": "fanatics",
         "title": "Fanatics",
-        "last_update": "2027-01-01T02:00:19Z",
+        "last_update": "2027-01-01T02:02:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:19Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Calgary Flames",
@@ -458,7 +394,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:19Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Calgary Flames",
@@ -474,7 +410,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:19Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -493,11 +429,11 @@
       {
         "key": "williamhill_us",
         "title": "Caesars",
-        "last_update": "2027-01-01T01:56:02Z",
+        "last_update": "2027-01-01T02:02:12Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:56:02Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Calgary Flames",
@@ -511,7 +447,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:56:02Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Calgary Flames",
@@ -527,7 +463,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:56:02Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -546,11 +482,11 @@
       {
         "key": "betmgm",
         "title": "BetMGM",
-        "last_update": "2027-01-01T02:00:11Z",
+        "last_update": "2027-01-01T02:02:07Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Calgary Flames",
@@ -564,7 +500,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Calgary Flames",
@@ -580,7 +516,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -599,50 +535,50 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2027-01-01T02:00:51Z",
+        "last_update": "2027-01-01T02:02:23Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Calgary Flames",
-                "price": -400
+                "price": -390
               },
               {
                 "name": "Winnipeg Jets",
-                "price": 285
+                "price": 280
               }
             ]
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Calgary Flames",
-                "price": -135,
+                "price": -138,
                 "point": -1.5
               },
               {
                 "name": "Winnipeg Jets",
-                "price": 104,
+                "price": 106,
                 "point": 1.5
               }
             ]
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Over",
-                "price": -135,
+                "price": -122,
                 "point": 6.5
               },
               {
                 "name": "Under",
-                "price": 104,
+                "price": -106,
                 "point": 6.5
               }
             ]
@@ -652,11 +588,11 @@
       {
         "key": "bovada",
         "title": "Bovada",
-        "last_update": "2027-01-01T01:59:55Z",
+        "last_update": "2027-01-01T02:02:10Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:59:55Z",
+            "last_update": "2027-01-01T02:02:10Z",
             "outcomes": [
               {
                 "name": "Calgary Flames",
@@ -670,7 +606,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:59:55Z",
+            "last_update": "2027-01-01T02:02:10Z",
             "outcomes": [
               {
                 "name": "Calgary Flames",
@@ -686,7 +622,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:59:55Z",
+            "last_update": "2027-01-01T02:02:10Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -705,11 +641,11 @@
       {
         "key": "mybookieag",
         "title": "MyBookie.ag",
-        "last_update": "2027-01-01T01:53:49Z",
+        "last_update": "2027-01-01T02:01:59Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:53:49Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Calgary Flames",
@@ -723,32 +659,32 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:53:49Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Calgary Flames",
-                "price": -154,
+                "price": -143,
                 "point": -1.5
               },
               {
                 "name": "Winnipeg Jets",
-                "price": 110,
+                "price": 105,
                 "point": 1.5
               }
             ]
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:53:49Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Over",
-                "price": -143,
+                "price": -125,
                 "point": 6.5
               },
               {
                 "name": "Under",
-                "price": 100,
+                "price": -111,
                 "point": 6.5
               }
             ]
@@ -758,12 +694,12 @@
       {
         "key": "polymarket",
         "title": "Polymarket",
-        "last_update": "2027-01-01T02:01:03Z",
+        "last_update": "2027-01-01T02:02:33Z",
         "sid": "1628515",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "Winnipeg Jets",
@@ -779,7 +715,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "Calgary Flames",
@@ -797,7 +733,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -828,11 +764,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2027-01-01T01:59:28Z",
+        "last_update": "2027-01-01T02:02:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
@@ -846,7 +782,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
@@ -862,7 +798,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -881,11 +817,11 @@
       {
         "key": "lowvig",
         "title": "LowVig.ag",
-        "last_update": "2027-01-01T02:00:59Z",
+        "last_update": "2027-01-01T02:02:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:59Z",
+            "last_update": "2027-01-01T02:02:31Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
@@ -899,7 +835,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:59Z",
+            "last_update": "2027-01-01T02:02:31Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
@@ -915,7 +851,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:59Z",
+            "last_update": "2027-01-01T02:02:31Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -934,11 +870,11 @@
       {
         "key": "betonlineag",
         "title": "BetOnline.ag",
-        "last_update": "2027-01-01T02:00:23Z",
+        "last_update": "2027-01-01T02:01:51Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:01:51Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
@@ -952,7 +888,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:01:51Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
@@ -968,7 +904,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:01:51Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -987,11 +923,11 @@
       {
         "key": "fanatics",
         "title": "Fanatics",
-        "last_update": "2027-01-01T02:00:19Z",
+        "last_update": "2027-01-01T02:02:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:19Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
@@ -1005,7 +941,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:19Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
@@ -1021,7 +957,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:19Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1040,25 +976,25 @@
       {
         "key": "williamhill_us",
         "title": "Caesars",
-        "last_update": "2027-01-01T01:56:02Z",
+        "last_update": "2027-01-01T02:02:12Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:56:02Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
-                "price": -150
+                "price": -154
               },
               {
                 "name": "New York Rangers",
-                "price": 127
+                "price": 131
               }
             ]
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:56:02Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
@@ -1074,16 +1010,16 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:56:02Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Over",
-                "price": -102,
+                "price": -110,
                 "point": 6
               },
               {
                 "name": "Under",
-                "price": -115,
+                "price": -110,
                 "point": 6
               }
             ]
@@ -1093,25 +1029,25 @@
       {
         "key": "betus",
         "title": "BetUS",
-        "last_update": "2027-01-01T02:00:32Z",
+        "last_update": "2027-01-01T02:02:17Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:32Z",
+            "last_update": "2027-01-01T02:02:17Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
-                "price": -150
+                "price": -155
               },
               {
                 "name": "New York Rangers",
-                "price": 129
+                "price": 134
               }
             ]
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:32Z",
+            "last_update": "2027-01-01T02:02:17Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
@@ -1127,7 +1063,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:32Z",
+            "last_update": "2027-01-01T02:02:17Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1146,11 +1082,11 @@
       {
         "key": "betmgm",
         "title": "BetMGM",
-        "last_update": "2027-01-01T02:00:11Z",
+        "last_update": "2027-01-01T02:02:07Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
@@ -1164,7 +1100,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
@@ -1180,7 +1116,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1199,11 +1135,11 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2027-01-01T02:00:51Z",
+        "last_update": "2027-01-01T02:02:23Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
@@ -1217,7 +1153,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
@@ -1233,7 +1169,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1252,11 +1188,11 @@
       {
         "key": "bovada",
         "title": "Bovada",
-        "last_update": "2027-01-01T02:01:02Z",
+        "last_update": "2027-01-01T02:02:10Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:01:02Z",
+            "last_update": "2027-01-01T02:02:10Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
@@ -1270,7 +1206,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:01:02Z",
+            "last_update": "2027-01-01T02:02:10Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
@@ -1286,7 +1222,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:01:02Z",
+            "last_update": "2027-01-01T02:02:10Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1305,11 +1241,11 @@
       {
         "key": "mybookieag",
         "title": "MyBookie.ag",
-        "last_update": "2027-01-01T01:59:52Z",
+        "last_update": "2027-01-01T02:01:59Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:59:52Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
@@ -1323,7 +1259,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:59:52Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
@@ -1339,7 +1275,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:59:52Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1358,11 +1294,11 @@
       {
         "key": "circasports",
         "title": "Circa Sports",
-        "last_update": "2027-01-01T02:00:27Z",
+        "last_update": "2027-01-01T02:01:59Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:26Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
@@ -1376,7 +1312,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:26Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
@@ -1392,7 +1328,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:26Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1411,12 +1347,12 @@
       {
         "key": "polymarket",
         "title": "Polymarket",
-        "last_update": "2027-01-01T02:01:03Z",
+        "last_update": "2027-01-01T02:02:33Z",
         "sid": "1628516",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "New York Rangers",
@@ -1432,7 +1368,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "Dallas Stars",
@@ -1450,7 +1386,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1481,11 +1417,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2027-01-01T01:59:28Z",
+        "last_update": "2027-01-01T02:02:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -1499,7 +1435,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -1515,7 +1451,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1534,11 +1470,11 @@
       {
         "key": "betonlineag",
         "title": "BetOnline.ag",
-        "last_update": "2027-01-01T02:00:23Z",
+        "last_update": "2027-01-01T02:01:51Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:01:51Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -1552,7 +1488,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:01:51Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -1568,7 +1504,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:01:51Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1587,11 +1523,11 @@
       {
         "key": "lowvig",
         "title": "LowVig.ag",
-        "last_update": "2027-01-01T02:00:59Z",
+        "last_update": "2027-01-01T02:02:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:59Z",
+            "last_update": "2027-01-01T02:02:31Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -1605,7 +1541,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:59Z",
+            "last_update": "2027-01-01T02:02:31Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -1621,7 +1557,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:59Z",
+            "last_update": "2027-01-01T02:02:31Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1640,11 +1576,11 @@
       {
         "key": "williamhill_us",
         "title": "Caesars",
-        "last_update": "2027-01-01T01:56:02Z",
+        "last_update": "2027-01-01T02:02:12Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:56:02Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -1658,7 +1594,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:56:02Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -1674,7 +1610,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:56:02Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1693,11 +1629,11 @@
       {
         "key": "fanatics",
         "title": "Fanatics",
-        "last_update": "2027-01-01T02:00:19Z",
+        "last_update": "2027-01-01T02:02:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:19Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -1711,7 +1647,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:19Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -1727,7 +1663,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:19Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1746,11 +1682,11 @@
       {
         "key": "mybookieag",
         "title": "MyBookie.ag",
-        "last_update": "2027-01-01T01:59:52Z",
+        "last_update": "2027-01-01T02:01:59Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:59:52Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -1764,7 +1700,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:59:52Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -1780,7 +1716,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:59:52Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1799,11 +1735,11 @@
       {
         "key": "betus",
         "title": "BetUS",
-        "last_update": "2027-01-01T02:00:32Z",
+        "last_update": "2027-01-01T02:02:17Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:32Z",
+            "last_update": "2027-01-01T02:02:17Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -1817,7 +1753,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:32Z",
+            "last_update": "2027-01-01T02:02:17Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -1833,7 +1769,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:32Z",
+            "last_update": "2027-01-01T02:02:17Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1852,11 +1788,11 @@
       {
         "key": "betrivers",
         "title": "BetRivers",
-        "last_update": "2027-01-01T02:00:23Z",
+        "last_update": "2027-01-01T02:02:30Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:02:30Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -1870,7 +1806,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:02:30Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -1886,7 +1822,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:02:30Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1905,11 +1841,11 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2027-01-01T02:00:51Z",
+        "last_update": "2027-01-01T02:02:23Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -1923,7 +1859,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -1939,7 +1875,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -1958,11 +1894,11 @@
       {
         "key": "betmgm",
         "title": "BetMGM",
-        "last_update": "2027-01-01T02:00:11Z",
+        "last_update": "2027-01-01T02:02:07Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -1976,7 +1912,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -1992,7 +1928,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2011,11 +1947,11 @@
       {
         "key": "circasports",
         "title": "Circa Sports",
-        "last_update": "2027-01-01T02:00:27Z",
+        "last_update": "2027-01-01T02:01:59Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:26Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -2029,7 +1965,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:26Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -2045,7 +1981,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:26Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2064,12 +2000,12 @@
       {
         "key": "polymarket",
         "title": "Polymarket",
-        "last_update": "2027-01-01T02:01:03Z",
+        "last_update": "2027-01-01T02:02:33Z",
         "sid": "1631137",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -2085,7 +2021,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "Florida Panthers",
@@ -2103,7 +2039,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2134,11 +2070,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2027-01-01T01:59:28Z",
+        "last_update": "2027-01-01T02:02:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2152,7 +2088,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2168,7 +2104,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2187,11 +2123,11 @@
       {
         "key": "betonlineag",
         "title": "BetOnline.ag",
-        "last_update": "2027-01-01T02:00:23Z",
+        "last_update": "2027-01-01T02:01:51Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:01:51Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2205,7 +2141,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:01:51Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2221,7 +2157,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:01:51Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2240,11 +2176,11 @@
       {
         "key": "lowvig",
         "title": "LowVig.ag",
-        "last_update": "2027-01-01T02:00:59Z",
+        "last_update": "2027-01-01T02:02:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:59Z",
+            "last_update": "2027-01-01T02:02:31Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2258,7 +2194,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:59Z",
+            "last_update": "2027-01-01T02:02:31Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2274,7 +2210,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:59Z",
+            "last_update": "2027-01-01T02:02:31Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2293,11 +2229,11 @@
       {
         "key": "fanatics",
         "title": "Fanatics",
-        "last_update": "2027-01-01T02:00:19Z",
+        "last_update": "2027-01-01T02:02:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:19Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2311,7 +2247,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:19Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2327,7 +2263,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:19Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2346,11 +2282,11 @@
       {
         "key": "mybookieag",
         "title": "MyBookie.ag",
-        "last_update": "2027-01-01T01:59:52Z",
+        "last_update": "2027-01-01T02:01:59Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:59:52Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2364,7 +2300,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:59:52Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2383,11 +2319,11 @@
       {
         "key": "williamhill_us",
         "title": "Caesars",
-        "last_update": "2027-01-01T01:56:02Z",
+        "last_update": "2027-01-01T02:02:12Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:56:02Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2401,7 +2337,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:56:02Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2417,7 +2353,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:56:02Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2436,11 +2372,11 @@
       {
         "key": "betus",
         "title": "BetUS",
-        "last_update": "2027-01-01T02:00:32Z",
+        "last_update": "2027-01-01T02:02:17Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:32Z",
+            "last_update": "2027-01-01T02:02:17Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2454,7 +2390,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:32Z",
+            "last_update": "2027-01-01T02:02:17Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2470,7 +2406,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:32Z",
+            "last_update": "2027-01-01T02:02:17Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2489,11 +2425,11 @@
       {
         "key": "betrivers",
         "title": "BetRivers",
-        "last_update": "2027-01-01T02:00:23Z",
+        "last_update": "2027-01-01T02:02:30Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:02:30Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2507,7 +2443,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:02:30Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2523,7 +2459,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:02:30Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2542,11 +2478,11 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2027-01-01T02:00:51Z",
+        "last_update": "2027-01-01T02:02:24Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2560,7 +2496,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2576,7 +2512,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2595,11 +2531,11 @@
       {
         "key": "betmgm",
         "title": "BetMGM",
-        "last_update": "2027-01-01T02:00:11Z",
+        "last_update": "2027-01-01T02:02:07Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2613,7 +2549,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2629,7 +2565,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2648,11 +2584,11 @@
       {
         "key": "circasports",
         "title": "Circa Sports",
-        "last_update": "2027-01-01T02:00:27Z",
+        "last_update": "2027-01-01T02:01:59Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:27Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2666,7 +2602,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:27Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2682,7 +2618,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:27Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2701,12 +2637,12 @@
       {
         "key": "polymarket",
         "title": "Polymarket",
-        "last_update": "2027-01-01T02:01:03Z",
+        "last_update": "2027-01-01T02:02:33Z",
         "sid": "1631138",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2722,7 +2658,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "Boston Bruins",
@@ -2740,7 +2676,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2771,11 +2707,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2027-01-01T01:59:28Z",
+        "last_update": "2027-01-01T02:02:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -2789,7 +2725,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -2805,7 +2741,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2824,11 +2760,11 @@
       {
         "key": "betonlineag",
         "title": "BetOnline.ag",
-        "last_update": "2027-01-01T02:00:23Z",
+        "last_update": "2027-01-01T02:01:51Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:01:51Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -2842,7 +2778,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:01:51Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -2858,7 +2794,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:01:51Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2877,11 +2813,11 @@
       {
         "key": "lowvig",
         "title": "LowVig.ag",
-        "last_update": "2027-01-01T02:00:59Z",
+        "last_update": "2027-01-01T02:02:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:59Z",
+            "last_update": "2027-01-01T02:02:31Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -2895,7 +2831,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:59Z",
+            "last_update": "2027-01-01T02:02:31Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -2911,7 +2847,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:59Z",
+            "last_update": "2027-01-01T02:02:31Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2930,11 +2866,11 @@
       {
         "key": "fanatics",
         "title": "Fanatics",
-        "last_update": "2027-01-01T02:00:19Z",
+        "last_update": "2027-01-01T02:02:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:19Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -2948,7 +2884,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:19Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -2964,7 +2900,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:19Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -2983,11 +2919,11 @@
       {
         "key": "mybookieag",
         "title": "MyBookie.ag",
-        "last_update": "2027-01-01T01:59:52Z",
+        "last_update": "2027-01-01T02:01:59Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:59:52Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -3001,7 +2937,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:59:52Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -3017,7 +2953,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:59:52Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3036,11 +2972,11 @@
       {
         "key": "williamhill_us",
         "title": "Caesars",
-        "last_update": "2027-01-01T01:56:02Z",
+        "last_update": "2027-01-01T02:02:12Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:56:02Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -3054,7 +2990,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:56:02Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -3070,7 +3006,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:56:02Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3089,11 +3025,11 @@
       {
         "key": "betus",
         "title": "BetUS",
-        "last_update": "2027-01-01T02:00:32Z",
+        "last_update": "2027-01-01T02:02:17Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:32Z",
+            "last_update": "2027-01-01T02:02:17Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -3107,7 +3043,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:32Z",
+            "last_update": "2027-01-01T02:02:17Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -3123,7 +3059,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:32Z",
+            "last_update": "2027-01-01T02:02:17Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3142,11 +3078,11 @@
       {
         "key": "betrivers",
         "title": "BetRivers",
-        "last_update": "2027-01-01T02:00:23Z",
+        "last_update": "2027-01-01T02:02:30Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:02:30Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -3160,7 +3096,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:02:30Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -3176,7 +3112,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:02:30Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3195,11 +3131,11 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2027-01-01T02:00:51Z",
+        "last_update": "2027-01-01T02:02:24Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -3213,7 +3149,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -3229,7 +3165,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3248,11 +3184,11 @@
       {
         "key": "betmgm",
         "title": "BetMGM",
-        "last_update": "2027-01-01T02:00:11Z",
+        "last_update": "2027-01-01T02:02:07Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -3266,7 +3202,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -3282,7 +3218,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3301,11 +3237,11 @@
       {
         "key": "circasports",
         "title": "Circa Sports",
-        "last_update": "2027-01-01T02:00:27Z",
+        "last_update": "2027-01-01T02:01:59Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:27Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -3319,7 +3255,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:27Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Anaheim Ducks",
@@ -3335,7 +3271,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:27Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3354,12 +3290,12 @@
       {
         "key": "polymarket",
         "title": "Polymarket",
-        "last_update": "2027-01-01T02:01:03Z",
+        "last_update": "2027-01-01T02:02:33Z",
         "sid": "1631139",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "New Jersey Devils",
@@ -3375,7 +3311,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "New Jersey Devils",
@@ -3393,7 +3329,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3424,11 +3360,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2027-01-01T01:59:28Z",
+        "last_update": "2027-01-01T02:02:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3442,7 +3378,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3458,7 +3394,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3477,11 +3413,11 @@
       {
         "key": "lowvig",
         "title": "LowVig.ag",
-        "last_update": "2027-01-01T02:00:59Z",
+        "last_update": "2027-01-01T02:02:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:59Z",
+            "last_update": "2027-01-01T02:02:31Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3495,7 +3431,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:59Z",
+            "last_update": "2027-01-01T02:02:31Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3511,7 +3447,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:59Z",
+            "last_update": "2027-01-01T02:02:31Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3530,11 +3466,11 @@
       {
         "key": "betonlineag",
         "title": "BetOnline.ag",
-        "last_update": "2027-01-01T02:00:23Z",
+        "last_update": "2027-01-01T02:01:51Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:01:51Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3548,7 +3484,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:01:51Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3564,7 +3500,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:01:51Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3583,11 +3519,11 @@
       {
         "key": "betus",
         "title": "BetUS",
-        "last_update": "2027-01-01T02:00:32Z",
+        "last_update": "2027-01-01T02:02:17Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:32Z",
+            "last_update": "2027-01-01T02:02:17Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3601,7 +3537,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:32Z",
+            "last_update": "2027-01-01T02:02:17Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3617,7 +3553,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:32Z",
+            "last_update": "2027-01-01T02:02:17Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3636,11 +3572,11 @@
       {
         "key": "mybookieag",
         "title": "MyBookie.ag",
-        "last_update": "2027-01-01T01:59:52Z",
+        "last_update": "2027-01-01T02:01:59Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:59:52Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3654,7 +3590,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:59:52Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3670,7 +3606,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:59:52Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3689,11 +3625,11 @@
       {
         "key": "fanatics",
         "title": "Fanatics",
-        "last_update": "2027-01-01T02:00:19Z",
+        "last_update": "2027-01-01T02:02:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:19Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3707,7 +3643,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:19Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3723,7 +3659,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:19Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3742,11 +3678,11 @@
       {
         "key": "betrivers",
         "title": "BetRivers",
-        "last_update": "2027-01-01T02:00:23Z",
+        "last_update": "2027-01-01T02:02:30Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:02:30Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3760,7 +3696,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:02:30Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3776,7 +3712,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:02:30Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3795,11 +3731,11 @@
       {
         "key": "williamhill_us",
         "title": "Caesars",
-        "last_update": "2027-01-01T01:56:02Z",
+        "last_update": "2027-01-01T02:02:12Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:56:02Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3813,7 +3749,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:56:02Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3829,7 +3765,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:56:02Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3848,11 +3784,11 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2027-01-01T02:00:51Z",
+        "last_update": "2027-01-01T02:02:23Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3866,7 +3802,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3882,7 +3818,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3901,11 +3837,11 @@
       {
         "key": "betmgm",
         "title": "BetMGM",
-        "last_update": "2027-01-01T02:00:11Z",
+        "last_update": "2027-01-01T02:02:07Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3919,7 +3855,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3935,7 +3871,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -3954,11 +3890,11 @@
       {
         "key": "circasports",
         "title": "Circa Sports",
-        "last_update": "2027-01-01T02:00:27Z",
+        "last_update": "2027-01-01T02:01:59Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:27Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3972,7 +3908,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:27Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -3988,7 +3924,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:27Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -4007,12 +3943,12 @@
       {
         "key": "polymarket",
         "title": "Polymarket",
-        "last_update": "2027-01-01T02:01:03Z",
+        "last_update": "2027-01-01T02:02:33Z",
         "sid": "1631140",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "Philadelphia Flyers",
@@ -4028,7 +3964,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "San Jose Sharks",
@@ -4046,7 +3982,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -4077,11 +4013,11 @@
       {
         "key": "draftkings",
         "title": "DraftKings",
-        "last_update": "2027-01-01T01:59:28Z",
+        "last_update": "2027-01-01T02:02:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4095,7 +4031,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4111,7 +4047,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:59:28Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -4130,11 +4066,11 @@
       {
         "key": "betonlineag",
         "title": "BetOnline.ag",
-        "last_update": "2027-01-01T02:00:23Z",
+        "last_update": "2027-01-01T02:01:51Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:01:51Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4148,7 +4084,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:01:51Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4164,7 +4100,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:01:51Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -4183,11 +4119,11 @@
       {
         "key": "lowvig",
         "title": "LowVig.ag",
-        "last_update": "2027-01-01T02:00:59Z",
+        "last_update": "2027-01-01T02:02:31Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:59Z",
+            "last_update": "2027-01-01T02:02:31Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4201,7 +4137,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:59Z",
+            "last_update": "2027-01-01T02:02:31Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4217,7 +4153,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:59Z",
+            "last_update": "2027-01-01T02:02:31Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -4236,11 +4172,11 @@
       {
         "key": "mybookieag",
         "title": "MyBookie.ag",
-        "last_update": "2027-01-01T01:59:52Z",
+        "last_update": "2027-01-01T02:01:59Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:59:52Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4254,7 +4190,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:59:52Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4270,7 +4206,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:59:52Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -4289,11 +4225,11 @@
       {
         "key": "fanatics",
         "title": "Fanatics",
-        "last_update": "2027-01-01T02:00:19Z",
+        "last_update": "2027-01-01T02:02:01Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:19Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4307,7 +4243,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:19Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4323,7 +4259,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:19Z",
+            "last_update": "2027-01-01T02:02:01Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -4342,11 +4278,11 @@
       {
         "key": "williamhill_us",
         "title": "Caesars",
-        "last_update": "2027-01-01T01:56:02Z",
+        "last_update": "2027-01-01T02:02:12Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T01:56:02Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4360,7 +4296,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T01:56:02Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4376,7 +4312,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T01:56:02Z",
+            "last_update": "2027-01-01T02:02:12Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -4395,11 +4331,11 @@
       {
         "key": "betus",
         "title": "BetUS",
-        "last_update": "2027-01-01T02:00:32Z",
+        "last_update": "2027-01-01T02:02:17Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:32Z",
+            "last_update": "2027-01-01T02:02:17Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4413,7 +4349,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:32Z",
+            "last_update": "2027-01-01T02:02:17Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4429,7 +4365,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:32Z",
+            "last_update": "2027-01-01T02:02:17Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -4448,11 +4384,11 @@
       {
         "key": "betrivers",
         "title": "BetRivers",
-        "last_update": "2027-01-01T02:00:23Z",
+        "last_update": "2027-01-01T02:02:30Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:02:30Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4466,7 +4402,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:02:30Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4482,7 +4418,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:23Z",
+            "last_update": "2027-01-01T02:02:30Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -4501,11 +4437,11 @@
       {
         "key": "fanduel",
         "title": "FanDuel",
-        "last_update": "2027-01-01T02:00:51Z",
+        "last_update": "2027-01-01T02:02:23Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4519,7 +4455,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4535,7 +4471,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:51Z",
+            "last_update": "2027-01-01T02:02:23Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -4554,11 +4490,11 @@
       {
         "key": "betmgm",
         "title": "BetMGM",
-        "last_update": "2027-01-01T02:00:11Z",
+        "last_update": "2027-01-01T02:02:07Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4572,7 +4508,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4588,7 +4524,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:11Z",
+            "last_update": "2027-01-01T02:02:07Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -4607,11 +4543,11 @@
       {
         "key": "circasports",
         "title": "Circa Sports",
-        "last_update": "2027-01-01T02:00:27Z",
+        "last_update": "2027-01-01T02:01:59Z",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:00:27Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4625,7 +4561,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:00:27Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4641,7 +4577,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:00:27Z",
+            "last_update": "2027-01-01T02:01:59Z",
             "outcomes": [
               {
                 "name": "Over",
@@ -4660,12 +4596,12 @@
       {
         "key": "polymarket",
         "title": "Polymarket",
-        "last_update": "2027-01-01T02:01:03Z",
+        "last_update": "2027-01-01T02:02:33Z",
         "sid": "1631141",
         "markets": [
           {
             "key": "h2h",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4681,7 +4617,7 @@
           },
           {
             "key": "spreads",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "Minnesota Wild",
@@ -4699,7 +4635,7 @@
           },
           {
             "key": "totals",
-            "last_update": "2027-01-01T02:01:03Z",
+            "last_update": "2027-01-01T02:02:33Z",
             "outcomes": [
               {
                 "name": "Over",
