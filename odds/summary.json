@@ -1,8 +1,8 @@
 {
-  "lastUpdated": "2027-01-01T21:32:31.274Z",
+  "lastUpdated": "2027-01-01T21:33:27.335Z",
   "quota": {
-    "remaining": 4991155,
-    "used": 8845,
+    "remaining": 4991146,
+    "used": 8854,
     "lastRequestCost": 3,
     "reserveCredits": 20
   },
@@ -64,9 +64,9 @@
       "sport": "NHL",
       "gameCount": 19,
       "fileName": "nhl.json",
-      "lastFetched": "2027-01-01T21:32:30.876Z",
-      "lastFetchStartedAt": "2027-01-01T21:32:30.651Z",
-      "lastAttemptAt": "2027-01-01T21:32:30.876Z",
+      "lastFetched": "2027-01-01T21:33:26.913Z",
+      "lastFetchStartedAt": "2027-01-01T21:33:26.458Z",
+      "lastAttemptAt": "2027-01-01T21:33:26.913Z",
       "lastAttemptStatus": "success",
       "lastError": null
     },
@@ -74,9 +74,9 @@
       "sport": "NBA",
       "gameCount": 6,
       "fileName": "nba.json",
-      "lastFetched": "2027-01-01T21:32:31.087Z",
-      "lastFetchStartedAt": "2027-01-01T21:32:30.651Z",
-      "lastAttemptAt": "2027-01-01T21:32:31.087Z",
+      "lastFetched": "2027-01-01T21:33:27.092Z",
+      "lastFetchStartedAt": "2027-01-01T21:33:26.458Z",
+      "lastAttemptAt": "2027-01-01T21:33:27.092Z",
       "lastAttemptStatus": "success",
       "lastError": null,
       "regularSeasonGameCount": 6,
@@ -84,18 +84,18 @@
     },
     {
       "sport": "ncaab",
-      "gameCount": 49,
+      "gameCount": 51,
       "fileName": "ncaab.json",
-      "lastFetched": "2027-01-01T21:32:31.235Z",
-      "lastFetchStartedAt": "2027-01-01T21:32:30.651Z",
-      "lastAttemptAt": "2027-01-01T21:32:31.235Z",
+      "lastFetched": "2027-01-01T21:33:27.227Z",
+      "lastFetchStartedAt": "2027-01-01T21:33:26.458Z",
+      "lastAttemptAt": "2027-01-01T21:33:27.227Z",
       "lastAttemptStatus": "success",
       "lastError": null
     }
   ],
   "publication": {
     "version": 1,
-    "sourceParent": "5bf1c115080f2cf5dc8d2fee38dbf4190f273dc4",
+    "sourceParent": "06d48e0810aaa34fa4f0c1222b0baba12247d17b",
     "leagues": {
       "worldcup.json": {
         "generation": 1,
@@ -147,25 +147,25 @@
         "artifactSha256": null
       },
       "nhl.json": {
-        "generation": 10145,
+        "generation": 10146,
         "kind": "available",
-        "sourceParent": "5bf1c115080f2cf5dc8d2fee38dbf4190f273dc4",
-        "observedAtUtc": "2027-01-01T21:32:30.876Z",
-        "artifactSha256": "0363261828035566f5916109fc1c39ff485ba64d6e8cf9f14c8e075f1c700288"
+        "sourceParent": "06d48e0810aaa34fa4f0c1222b0baba12247d17b",
+        "observedAtUtc": "2027-01-01T21:33:26.913Z",
+        "artifactSha256": "c613ee9ca830425e7d85587ac5300c9b34ced7d97bf8dfba13bf8d62c759ee03"
       },
       "nba.json": {
-        "generation": 10002,
+        "generation": 10003,
         "kind": "available",
-        "sourceParent": "5bf1c115080f2cf5dc8d2fee38dbf4190f273dc4",
-        "observedAtUtc": "2027-01-01T21:32:31.087Z",
-        "artifactSha256": "29c0811ad22beafb6cc970c16af1919b3ba583341e0213f7b2203baa0d2aff02"
+        "sourceParent": "06d48e0810aaa34fa4f0c1222b0baba12247d17b",
+        "observedAtUtc": "2027-01-01T21:33:27.092Z",
+        "artifactSha256": "2045db9162d78c97400da55fb307f1c8ee5796966f559f4a31825762dfe900d1"
       },
       "ncaab.json": {
-        "generation": 10459,
+        "generation": 10460,
         "kind": "available",
-        "sourceParent": "5bf1c115080f2cf5dc8d2fee38dbf4190f273dc4",
-        "observedAtUtc": "2027-01-01T21:32:31.235Z",
-        "artifactSha256": "f7733632f15f4320e050f91696e38c4b534f145232f4190215532ff2f4dbd53f"
+        "sourceParent": "06d48e0810aaa34fa4f0c1222b0baba12247d17b",
+        "observedAtUtc": "2027-01-01T21:33:27.227Z",
+        "artifactSha256": "691233181fd108580bd99a37cfca21731f98247aae22962684a7ea9ca0d5abdc"
       },
       "mlb.json": {
         "generation": 1,
