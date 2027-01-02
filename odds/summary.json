@@ -1,9 +1,9 @@
 {
-  "lastUpdated": "2027-01-02T11:10:47.512Z",
+  "lastUpdated": "2027-01-02T11:11:30.068Z",
   "quota": {
-    "remaining": 4986405,
-    "used": 13595,
-    "lastRequestCost": 3,
+    "remaining": 4986401,
+    "used": 13599,
+    "lastRequestCost": 2,
     "reserveCredits": 20
   },
   "status": "healthy",
@@ -12,9 +12,9 @@
       "sport": "epl",
       "gameCount": 19,
       "fileName": "epl.json",
-      "lastFetched": "2027-01-02T11:10:46.253Z",
-      "lastFetchStartedAt": "2027-01-02T11:10:44.884Z",
-      "lastAttemptAt": "2027-01-02T11:10:46.253Z",
+      "lastFetched": "2027-01-02T11:11:30.029Z",
+      "lastFetchStartedAt": "2027-01-02T11:11:29.431Z",
+      "lastAttemptAt": "2027-01-02T11:11:30.029Z",
       "lastAttemptStatus": "success",
       "lastError": null
     },
@@ -22,9 +22,9 @@
       "sport": "laliga",
       "gameCount": 20,
       "fileName": "laliga.json",
-      "lastFetched": "2027-01-02T11:10:46.213Z",
-      "lastFetchStartedAt": "2027-01-02T11:10:44.884Z",
-      "lastAttemptAt": "2027-01-02T11:10:46.213Z",
+      "lastFetched": "2027-01-02T11:11:29.932Z",
+      "lastFetchStartedAt": "2027-01-02T11:11:29.431Z",
+      "lastAttemptAt": "2027-01-02T11:11:29.932Z",
       "lastAttemptStatus": "success",
       "lastError": null
     },
@@ -95,7 +95,7 @@
   ],
   "publication": {
     "version": 1,
-    "sourceParent": "9f711d85e825286f4dd6d904abed6b5130b9b770",
+    "sourceParent": "78b5f8d25f5ec0601b52343d66d66172b4def92c",
     "leagues": {
       "worldcup.json": {
         "generation": 1,
@@ -105,18 +105,18 @@
         "artifactSha256": null
       },
       "epl.json": {
-        "generation": 9657,
+        "generation": 9658,
         "kind": "available",
-        "sourceParent": "9f711d85e825286f4dd6d904abed6b5130b9b770",
-        "observedAtUtc": "2027-01-02T11:10:46.253Z",
-        "artifactSha256": "2248e716a2f603cff26ab0c2ec0621e3c1408bc463c0a45470b556f0b699119c"
+        "sourceParent": "78b5f8d25f5ec0601b52343d66d66172b4def92c",
+        "observedAtUtc": "2027-01-02T11:11:30.029Z",
+        "artifactSha256": "a39b013f19d0b3b63482f27304cd32e3b359a10e567612d5b930f153705c84ee"
       },
       "laliga.json": {
-        "generation": 9407,
+        "generation": 9408,
         "kind": "available",
-        "sourceParent": "9f711d85e825286f4dd6d904abed6b5130b9b770",
-        "observedAtUtc": "2027-01-02T11:10:46.213Z",
-        "artifactSha256": "5708d7b043d0767d938057b90588acb211f469ffb8c48eb0102f899ab6a2e0d6"
+        "sourceParent": "78b5f8d25f5ec0601b52343d66d66172b4def92c",
+        "observedAtUtc": "2027-01-02T11:11:29.932Z",
+        "artifactSha256": "1e915c7d8456152d235b62726f6458dfe05deb97758b50fc6e936072e0034f5d"
       },
       "ucl.json": {
         "generation": 9400,
